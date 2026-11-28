@@ -21,7 +21,6 @@ public record State(Side side, CastlingRights castlingRights, Optional<Square> e
         SquareDistance distance = new SquareDistance(move.from(), move.to());
         if (distance.absY() != 2) return Optional.empty();
 
-        // La casilla que cruzó el peón: misma columna, fila intermedia
         int middleRank = (move.from().rank().ordinal() + move.to().rank().ordinal()) / 2;
         return Optional.of(Square.of(move.from().file().ordinal(), middleRank));
     }
