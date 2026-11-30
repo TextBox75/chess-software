@@ -6,7 +6,7 @@ import static software.ulpgc.chess.architecture.domain.File.*;
 import static software.ulpgc.chess.architecture.domain.Piece.*;
 import static software.ulpgc.chess.architecture.domain.Rank.*;
 
-public class StandardBoardFactory {
+public class BoardFactory {
 
     public static Board createBoard() {
         return new Board(createMap());

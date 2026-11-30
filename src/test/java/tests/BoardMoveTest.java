@@ -11,7 +11,7 @@ import software.ulpgc.chess.architecture.domain.Piece;
 import software.ulpgc.chess.architecture.domain.Position;
 import software.ulpgc.chess.architecture.domain.Side;
 import software.ulpgc.chess.architecture.domain.Square;
-import software.ulpgc.chess.architecture.domain.StandardBoardFactory;
+import software.ulpgc.chess.architecture.domain.BoardFactory;
 import software.ulpgc.chess.architecture.domain.State;
 
 import java.util.HashMap;
@@ -83,7 +83,7 @@ class BoardMoveTest {
         @Test
         @DisplayName("El tablero inicial debe contener exactamente 32 piezas y posiciones clave")
         void initial_board_should_contain_32_pieces() {
-            Board board = StandardBoardFactory.createBoard();
+            Board board = BoardFactory.createBoard();
 
             assertEquals(32, board.pieces().size());
             assertEquals(WhiteRook, board.pieces().get(Square.of("a1")));

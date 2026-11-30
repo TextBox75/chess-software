@@ -3,7 +3,7 @@ package tests;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import software.ulpgc.chess.architecture.domain.StandardBoardFactory;
+import software.ulpgc.chess.architecture.domain.BoardFactory;
 import software.ulpgc.chess.architecture.domain.FenBoardDeserializer;
 import software.ulpgc.chess.architecture.domain.Board;
 import software.ulpgc.chess.architecture.domain.Piece;
@@ -24,7 +24,7 @@ public class FenBoardDeserializerTest {
     @DisplayName("Debe deserializar correctamente la posición inicial de ajedrez")
     void shouldDeserializeInitialBoard() {
         String fenInitial = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-        Board expectedBoard = StandardBoardFactory.createBoard();
+        Board expectedBoard = BoardFactory.createBoard();
         Board actualBoard = deserializer.deserialize(fenInitial);
         assertThat(actualBoard).isNotNull();
     }
