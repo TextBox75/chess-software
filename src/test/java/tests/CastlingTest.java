@@ -4,7 +4,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import software.ulpgc.chess.architecture.domain.*;
 
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static software.ulpgc.chess.architecture.domain.GameStatus.PLAYING;
@@ -18,9 +20,9 @@ class CastlingTest {
      */
     private static Game gameOf(Map<Square, Piece> pieces, Side sideToMove) {
         Board board = new Board(pieces);
-        State state = new State(sideToMove, CastlingRights.initial());
+        State state = new State(sideToMove, CastlingRights.initial(), Optional.empty());
         ChessClock clock = new ChessClock(new ColorClock(10, 0), new ColorClock(10, 0));
-        return new Game(new Position(board, state), PLAYING, clock);
+        return new Game(new Position(board, state), PLAYING, clock, List.of());
     }
 
     @Test

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import software.ulpgc.chess.architecture.domain.Board;
 import software.ulpgc.chess.architecture.domain.CastlingRights;
+import software.ulpgc.chess.architecture.domain.Move;
 import software.ulpgc.chess.architecture.domain.MoveValidator;
 import software.ulpgc.chess.architecture.domain.Piece;
 import software.ulpgc.chess.architecture.domain.Position;
@@ -13,7 +14,9 @@ import software.ulpgc.chess.architecture.domain.Square;
 import software.ulpgc.chess.architecture.domain.StandardBoardFactory;
 import software.ulpgc.chess.architecture.domain.State;
 
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static software.ulpgc.chess.architecture.domain.Piece.*;
@@ -21,18 +24,48 @@ import static software.ulpgc.chess.architecture.domain.Piece.*;
 @DisplayName("Tests unitarios rigurosos para MoveValidator sobre Position")
 class BoardMoveTest {
 
-    // ---- Helpers: Position = Board + State(side, rights) ----
+    // ---- Helpers: Position = Board + State(side, castlingRights, enPassantTarget) ----
+
+    /**
+     * MoveValidator comprueba que el propio rey no queda en jaque, y para eso necesita ambos reyes.
+     * Si el test no coloca alguno, se añade en una casilla que no interfiere con los movimientos probados.
+     */
+    private static Map<Square, Piece> withKings(Map<Square, Piece> pieces) {
+        Map<Square, Piece> all = new HashMap<>(pieces);
+        if (!all.containsValue(WhiteKing)) all.put(Square.of("h1"), WhiteKing);
+        if (!all.containsValue(BlackKing)) all.put(Square.of("a8"), BlackKing);
+        return all;
+    }
 
     private static Position positionOf(Map<Square, Piece> pieces) {
         return positionOf(pieces, Side.WHITE);
     }
 
     private static Position positionOf(Map<Square, Piece> pieces, Side sideToMove) {
-        return new Position(new Board(pieces), new State(sideToMove, CastlingRights.initial()));
+        return new Position(
+                new Board(withKings(pieces)),
+                new State(sideToMove, CastlingRights.initial(), Optional.empty()));
     }
 
+    private static Position positionOf(Map<Square, Piece> pieces, Side sideToMove, String enPassantTarget) {
+        return new Position(
+                new Board(withKings(pieces)),
+                new State(sideToMove, CastlingRights.initial(), Optional.of(Square.of(enPassantTarget))));
+    }
+
+    /** Position.initial() es la posición estándar con turno blanco; para turno negro se cambia solo el State. */
     private static Position initialPosition(Side sideToMove) {
-        return new Position(StandardBoardFactory.createBoard(), State.initial());
+        Position initial = Position.initial();
+        if (sideToMove == Side.WHITE) return initial;
+        return new Position(
+                initial.board(),
+                new State(sideToMove, initial.state().castlingRights(), Optional.empty()));
+    }
+
+    /** Construye el Move con la pieza que hay realmente en el origen y lo valida/aplica. */
+    private static Position play(Position position, Square from, Square to) {
+        Piece piece = at(position, from);
+        return MoveValidator.move(position, new Move(from, to, piece));
     }
 
     private static Piece at(Position position, Square square) {
@@ -70,7 +103,7 @@ class BoardMoveTest {
             Square from = Square.of("e2");
             Square to = Square.of("e4");
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertNull(at(next, from), "E2 debe quedar vacía");
             assertEquals(WhitePawn, at(next, to), "E4 debe tener el peón blanco");
@@ -83,7 +116,7 @@ class BoardMoveTest {
             Square from = Square.of("d7");
             Square to = Square.of("d5");
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertNull(at(next, from));
             assertEquals(BlackPawn, at(next, to));
@@ -96,7 +129,7 @@ class BoardMoveTest {
             Square from = Square.of("b1");
             Square to = Square.of("c3");
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertNull(at(next, from));
             assertEquals(WhiteKnight, at(next, to));
@@ -110,7 +143,7 @@ class BoardMoveTest {
             Square from = Square.of("a1");
             Square to = Square.of("a3");
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(WhiteRook, at(next, from));
             assertNull(at(next, to));
@@ -127,14 +160,14 @@ class BoardMoveTest {
             Square center = Square.of("d4");
             Position position = positionOf(Map.of(center, WhiteQueen));
 
-            assertNotNull(at(MoveValidator.move(position, center, Square.of("d8")), Square.of("d8")), "Norte");
-            assertNotNull(at(MoveValidator.move(position, center, Square.of("d1")), Square.of("d1")), "Sur");
-            assertNotNull(at(MoveValidator.move(position, center, Square.of("h4")), Square.of("h4")), "Este");
-            assertNotNull(at(MoveValidator.move(position, center, Square.of("a4")), Square.of("a4")), "Oeste");
-            assertNotNull(at(MoveValidator.move(position, center, Square.of("g7")), Square.of("g7")), "Noreste");
-            assertNotNull(at(MoveValidator.move(position, center, Square.of("a7")), Square.of("a7")), "Noroeste");
-            assertNotNull(at(MoveValidator.move(position, center, Square.of("g1")), Square.of("g1")), "Sureste");
-            assertNotNull(at(MoveValidator.move(position, center, Square.of("a1")), Square.of("a1")), "Suroeste");
+            assertNotNull(at(play(position, center, Square.of("d8")), Square.of("d8")), "Norte");
+            assertNotNull(at(play(position, center, Square.of("d1")), Square.of("d1")), "Sur");
+            assertNotNull(at(play(position, center, Square.of("h4")), Square.of("h4")), "Este");
+            assertNotNull(at(play(position, center, Square.of("a4")), Square.of("a4")), "Oeste");
+            assertNotNull(at(play(position, center, Square.of("g7")), Square.of("g7")), "Noreste");
+            assertNotNull(at(play(position, center, Square.of("a7")), Square.of("a7")), "Noroeste");
+            assertNotNull(at(play(position, center, Square.of("g1")), Square.of("g1")), "Sureste");
+            assertNotNull(at(play(position, center, Square.of("a1")), Square.of("a1")), "Suroeste");
         }
 
         @Test
@@ -144,7 +177,7 @@ class BoardMoveTest {
             Square invalidTo = Square.of("c5");
             Position position = positionOf(Map.of(from, WhiteBishop));
 
-            Position next = MoveValidator.move(position, from, invalidTo);
+            Position next = play(position, from, invalidTo);
 
             assertEquals(WhiteBishop, at(next, from));
             assertNull(at(next, invalidTo));
@@ -157,7 +190,7 @@ class BoardMoveTest {
             Square invalidTo = Square.of("d4");
             Position position = positionOf(Map.of(from, WhiteRook));
 
-            Position next = MoveValidator.move(position, from, invalidTo);
+            Position next = play(position, from, invalidTo);
 
             assertEquals(WhiteRook, at(next, from));
             assertNull(at(next, invalidTo));
@@ -170,11 +203,11 @@ class BoardMoveTest {
             Position position = positionOf(Map.of(from, WhiteKing));
 
             // Válido: 1 paso diagonal
-            Position valid = MoveValidator.move(position, from, Square.of("f5"));
+            Position valid = play(position, from, Square.of("f5"));
             assertEquals(WhiteKing, at(valid, Square.of("f5")));
 
             // Inválido: 2 pasos
-            Position invalid = MoveValidator.move(position, from, Square.of("e6"));
+            Position invalid = play(position, from, Square.of("e6"));
             assertEquals(WhiteKing, at(invalid, from));
             assertNull(at(invalid, Square.of("e6")));
         }
@@ -188,7 +221,7 @@ class BoardMoveTest {
             String[] targets = {"e6", "f5", "f3", "e2", "c2", "b3", "b5", "c6"};
             for (String target : targets) {
                 Square to = Square.of(target);
-                Position next = MoveValidator.move(position, center, to);
+                Position next = play(position, center, to);
                 assertEquals(WhiteKnight, at(next, to), "Falló salto a " + target);
             }
         }
@@ -200,7 +233,7 @@ class BoardMoveTest {
             Square to = Square.of("e3");
             Position position = positionOf(Map.of(from, WhitePawn));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(WhitePawn, at(next, from));
             assertNull(at(next, to));
@@ -213,7 +246,7 @@ class BoardMoveTest {
             Square to = Square.of("e5");
             Position position = positionOf(Map.of(from, WhitePawn));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(WhitePawn, at(next, from));
             assertNull(at(next, to));
@@ -235,11 +268,11 @@ class BoardMoveTest {
                     to, BlackBishop
             ));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertNull(at(next, from));
             assertEquals(WhiteRook, at(next, to));
-            assertEquals(1, pieceCount(next), "Solo debe quedar una pieza tras la captura");
+            assertEquals(pieceCount(position) - 1, pieceCount(next), "Debe desaparecer exactamente una pieza");
         }
 
         @Test
@@ -253,7 +286,7 @@ class BoardMoveTest {
                     to, WhitePawn
             ));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(WhiteRook, at(next, from));
             assertEquals(WhitePawn, at(next, to));
@@ -270,7 +303,7 @@ class BoardMoveTest {
                     to, BlackKing
             ));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(WhiteRook, at(next, from));
             assertEquals(BlackKing, at(next, to));
@@ -287,11 +320,11 @@ class BoardMoveTest {
                     to, WhitePawn
             ), Side.BLACK);
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertNull(at(next, from));
             assertEquals(BlackKnight, at(next, to));
-            assertEquals(1, pieceCount(next));
+            assertEquals(pieceCount(position) - 1, pieceCount(next));
         }
     }
 
@@ -311,7 +344,7 @@ class BoardMoveTest {
                     blocker, BlackPawn
             ));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(WhiteRook, at(next, from));
             assertNull(at(next, to));
@@ -329,7 +362,7 @@ class BoardMoveTest {
                     blocker, WhiteKnight
             ));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(WhiteRook, at(next, from));
             assertNull(at(next, to));
@@ -347,7 +380,7 @@ class BoardMoveTest {
                     blocker, WhitePawn
             ), Side.BLACK);
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(BlackBishop, at(next, from));
             assertNull(at(next, to));
@@ -365,7 +398,7 @@ class BoardMoveTest {
                     blocker, BlackKnight
             ));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(WhitePawn, at(next, from));
             assertEquals(BlackKnight, at(next, blocker));
@@ -384,7 +417,7 @@ class BoardMoveTest {
                     Square.of("e5"), BlackPawn
             ));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertNull(at(next, from));
             assertEquals(WhiteKnight, at(next, to));
@@ -392,23 +425,129 @@ class BoardMoveTest {
     }
 
     @Nested
-    @DisplayName("Casos de borde y validaciones de entrada")
-    class EdgeCasesTests {
+    @DisplayName("El propio rey no puede quedar en jaque")
+    class SelfCheckTests {
 
         @Test
-        @DisplayName("No debe hacer nada si la casilla de origen no tiene pieza (origen nulo/vacío)")
-        void should_do_nothing_if_origin_square_is_empty() {
-            Position position = positionOf(Map.of(Square.of("a1"), WhiteRook));
-            Square emptyFrom = Square.of("e4");
-            Square to = Square.of("e5");
+        @DisplayName("Una pieza clavada no puede abandonar la línea de ataque")
+        void pinned_piece_should_not_leave_the_pin_line() {
+            Position position = positionOf(Map.of(
+                    Square.of("e1"), WhiteKing,
+                    Square.of("e2"), WhiteRook,
+                    Square.of("e8"), BlackRook
+            ));
 
-            assertDoesNotThrow(() -> {
-                Position next = MoveValidator.move(position, emptyFrom, to);
-                assertEquals(1, pieceCount(next));
-                assertNull(at(next, to));
-                assertEquals(position, next);
-            });
+            Position next = play(position, Square.of("e2"), Square.of("a2"));
+
+            assertEquals(position, next);
         }
+
+        @Test
+        @DisplayName("Una pieza clavada sí puede moverse a lo largo de la línea de ataque")
+        void pinned_piece_may_move_along_the_pin_line() {
+            Position position = positionOf(Map.of(
+                    Square.of("e1"), WhiteKing,
+                    Square.of("e2"), WhiteRook,
+                    Square.of("e8"), BlackRook
+            ));
+
+            Position next = play(position, Square.of("e2"), Square.of("e5"));
+
+            assertEquals(WhiteRook, at(next, Square.of("e5")));
+            assertNull(at(next, Square.of("e2")));
+        }
+
+        @Test
+        @DisplayName("El rey no puede moverse a una casilla atacada")
+        void king_should_not_move_into_attacked_square() {
+            Position position = positionOf(Map.of(
+                    Square.of("e1"), WhiteKing,
+                    Square.of("f8"), BlackRook
+            ));
+
+            Position next = play(position, Square.of("e1"), Square.of("f1"));
+
+            assertEquals(position, next);
+        }
+    }
+
+    @Nested
+    @DisplayName("En passant (objetivo guardado en State)")
+    class EnPassantTests {
+
+        @Test
+        @DisplayName("Un avance doble de peón deja como objetivo la casilla que cruzó")
+        void double_push_should_set_en_passant_target() {
+            Position next = play(initialPosition(Side.WHITE), Square.of("e2"), Square.of("e4"));
+
+            assertEquals(Optional.of(Square.of("e3")), next.state().enPassantTarget());
+        }
+
+        @Test
+        @DisplayName("Un avance de una casilla no deja objetivo")
+        void single_push_should_not_set_en_passant_target() {
+            Position next = play(initialPosition(Side.WHITE), Square.of("e2"), Square.of("e3"));
+
+            assertEquals(Optional.empty(), next.state().enPassantTarget());
+        }
+
+        @Test
+        @DisplayName("Un movimiento que no es de peón borra el objetivo anterior")
+        void non_pawn_move_should_clear_en_passant_target() {
+            Position position = positionOf(Map.of(
+                    Square.of("b1"), WhiteKnight
+            ), Side.WHITE, "d6");
+
+            Position next = play(position, Square.of("b1"), Square.of("c3"));
+
+            assertEquals(Optional.empty(), next.state().enPassantTarget());
+        }
+
+        @Test
+        @DisplayName("Captura al paso: el peón captura en la casilla objetivo y retira al peón rival")
+        void should_capture_en_passant_when_target_matches() {
+            Position position = positionOf(Map.of(
+                    Square.of("e5"), WhitePawn,
+                    Square.of("d5"), BlackPawn
+            ), Side.WHITE, "d6");
+
+            Position next = play(position, Square.of("e5"), Square.of("d6"));
+
+            assertEquals(WhitePawn, at(next, Square.of("d6")));
+            assertNull(at(next, Square.of("e5")));
+            assertNull(at(next, Square.of("d5")), "El peón capturado no está en el destino y debe retirarse");
+        }
+
+        @Test
+        @DisplayName("Sin objetivo en el State, la captura diagonal a una casilla vacía es ilegal")
+        void should_not_capture_diagonally_to_empty_square_without_target() {
+            Position position = positionOf(Map.of(
+                    Square.of("e5"), WhitePawn,
+                    Square.of("d5"), BlackPawn
+            ));
+
+            Position next = play(position, Square.of("e5"), Square.of("d6"));
+
+            assertEquals(position, next);
+        }
+
+        @Test
+        @DisplayName("Con objetivo en d6, no se puede capturar al paso hacia otra casilla")
+        void should_not_capture_en_passant_to_a_different_square() {
+            Position position = positionOf(Map.of(
+                    Square.of("e5"), WhitePawn,
+                    Square.of("f5"), BlackPawn
+            ), Side.WHITE, "d6");
+
+            Position next = play(position, Square.of("e5"), Square.of("f6"));
+
+            assertEquals(position, next);
+        }
+    }
+
+    @Nested
+    @DisplayName("Casos de borde")
+    class EdgeCasesTests {
 
         @Test
         @DisplayName("No debe hacer nada si la casilla origen es igual a la casilla destino")
@@ -416,7 +555,7 @@ class BoardMoveTest {
             Square square = Square.of("d4");
             Position position = positionOf(Map.of(square, WhiteBishop));
 
-            Position next = MoveValidator.move(position, square, square);
+            Position next = play(position, square, square);
 
             assertEquals(WhiteBishop, at(next, square));
             assertEquals(position, next);
@@ -432,7 +571,7 @@ class BoardMoveTest {
         void valid_move_should_switch_side() {
             Position position = initialPosition(Side.WHITE);
 
-            Position next = MoveValidator.move(position, Square.of("e2"), Square.of("e4"));
+            Position next = play(position, Square.of("e2"), Square.of("e4"));
 
             assertEquals(Side.BLACK, next.state().side());
         }
@@ -442,7 +581,7 @@ class BoardMoveTest {
         void rejected_move_should_not_change_state() {
             Position position = initialPosition(Side.WHITE);
 
-            Position next = MoveValidator.move(position, Square.of("a1"), Square.of("a3"));
+            Position next = play(position, Square.of("a1"), Square.of("a3"));
 
             assertEquals(Side.WHITE, next.state().side());
             assertEquals(position, next);
@@ -456,8 +595,7 @@ class BoardMoveTest {
                     Square.of("e8"), BlackKing
             ));
 
-            CastlingRights rights = MoveValidator
-                    .move(position, Square.of("e1"), Square.of("e2"))
+            CastlingRights rights = play(position, Square.of("e1"), Square.of("e2"))
                     .state().castlingRights();
 
             assertFalse(rights.canCastle(Side.WHITE, true));
@@ -476,8 +614,7 @@ class BoardMoveTest {
                     Square.of("e8"), BlackKing
             ));
 
-            CastlingRights rights = MoveValidator
-                    .move(position, Square.of("h1"), Square.of("h2"))
+            CastlingRights rights = play(position, Square.of("h1"), Square.of("h2"))
                     .state().castlingRights();
 
             assertFalse(rights.canCastle(Side.WHITE, true));
@@ -496,12 +633,13 @@ class BoardMoveTest {
             Square from = Square.of("d2");
             Square to = Square.of("d4");
 
-            Position next = MoveValidator.move(initial, from, to);
+            Position next = play(initial, from, to);
 
             assertNotSame(initial, next);
             assertEquals(WhitePawn, at(initial, from), "El origen en la posición inicial debe seguir teniendo la pieza");
             assertNull(at(initial, to), "El destino en la posición inicial debe seguir vacío");
             assertEquals(Side.WHITE, initial.state().side(), "El turno de la posición original no debe cambiar");
+            assertEquals(Optional.empty(), initial.state().enPassantTarget());
         }
 
         @Test
@@ -511,7 +649,7 @@ class BoardMoveTest {
             Square to = Square.of("h8"); // Diagonal ilegal para una torre
             Position position = positionOf(Map.of(from, WhiteRook));
 
-            Position next = MoveValidator.move(position, from, to);
+            Position next = play(position, from, to);
 
             assertEquals(position.board().pieces(), next.board().pieces());
         }

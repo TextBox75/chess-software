@@ -3,7 +3,7 @@ package software.ulpgc.chess.architecture.domain;
 import java.util.Arrays;
 
 import static software.ulpgc.chess.architecture.domain.Side.*;
-import static software.ulpgc.chess.architecture.domain.StandardPieceBehaviour.*;
+import static software.ulpgc.chess.architecture.domain.PieceBehaviour.*;
 
 public enum Piece {
     WhitePawn('P', WhitePawnBehaviour),
