@@ -8,11 +8,18 @@ import static software.ulpgc.chess.architecture.domain.File.*;
 
 public class Main {
 
-    // TODO: Mirar el mapa con la implementación de fen en passant
     // TODO: clase de room
 
     // TODO: promociones (implementar bien, necesitamos interfaz)
     // TODO: reloj (se necesita un tick-update)
+
+    // NOTE: documentar arquitectura
+
+    // función towards en square???
+    // board tiene función next, with y without
+    // isPathClear usa towards
+    // dependencia de piece a color
+    // state tiene set de castling rights
 
     static void main() {
         Game game = Game.initial();
