@@ -1,18 +1,37 @@
 package software.ulpgc.chess.architecture.domain;
 
+import java.util.EnumSet;
 import java.util.Optional;
+import java.util.Set;
 
-public record State(Side side, CastlingRights castlingRights, Optional<Square> enPassantTarget) {
+import static java.util.stream.Collectors.toUnmodifiableSet;
+
+public record State(Side side, Set<CastlingRight> castlingRights, Optional<Square> enPassantTarget) {
+
+    public State {
+        castlingRights = Set.copyOf(castlingRights); // copia inmutable
+    }
+
     public static State initial() {
-        return new State(Side.WHITE, CastlingRights.initial(), Optional.empty());
+        return new State(Side.WHITE, EnumSet.allOf(CastlingRight.class), Optional.empty());
+    }
+
+    public boolean canCastle(Side side, boolean isKingSide) {
+        return castlingRights.contains(CastlingRight.of(side, isKingSide));
     }
 
     public State next(Move move) {
         return new State(
                 side.opposite(),
-                castlingRights.update(move),
+                nextCastlingRights(move),
                 nextEnPassantTarget(move)
         );
+    }
+
+    private Set<CastlingRight> nextCastlingRights(Move move) {
+        return castlingRights.stream()
+                .filter(right -> !right.isLostBy(move))
+                .collect(toUnmodifiableSet());
     }
 
     private Optional<Square> nextEnPassantTarget(Move move) {

@@ -19,7 +19,7 @@ public final class CastlingValidator {
         Side side = move.piece().isWhite() ? Side.WHITE : Side.BLACK;
         boolean kingSide = isKingSide(move.from(), move.to());
 
-        if (!position.state().castlingRights().canCastle(side, kingSide)) return false;
+        if (!position.state().canCastle(side, kingSide)) return false;
 
         Piece rook = position.board().pieces().get(rookOrigin(move.from(), move.to()));
         if (rook == null || !rook.isOfSide(side) || !rook.isRook()) return false;

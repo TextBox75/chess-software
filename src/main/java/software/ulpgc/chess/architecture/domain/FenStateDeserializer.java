@@ -1,8 +1,11 @@
 package software.ulpgc.chess.architecture.domain;
 
 import java.util.Optional;
+import java.util.Set;
 
-public class FenStateDeserializer  {
+import static java.util.stream.Collectors.toUnmodifiableSet;
+
+public class FenStateDeserializer {
 
     public State deserialize(String sideField, String castlingField, String enPassantField) {
         return new State(sideFrom(sideField), rightsFrom(castlingField), enPassantFrom(enPassantField));
@@ -16,13 +19,12 @@ public class FenStateDeserializer  {
         };
     }
 
-    private CastlingRights rightsFrom(String field) {
-        return new CastlingRights(
-                field.contains("K"),
-                field.contains("Q"),
-                field.contains("k"),
-                field.contains("q")
-        );
+    private Set<CastlingRight> rightsFrom(String field) {
+        // "-" significa que no queda ningún derecho: conjunto vacío
+        return field.chars()
+                .filter(symbol -> symbol != '-')
+                .mapToObj(symbol -> CastlingRight.fromFenSymbol((char) symbol))
+                .collect(toUnmodifiableSet());
     }
 
     private Optional<Square> enPassantFrom(String field) {
