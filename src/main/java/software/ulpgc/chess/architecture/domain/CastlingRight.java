@@ -41,7 +41,6 @@ public enum CastlingRight {
 
     public Side side() { return side; }
 
-    /** ¿Este movimiento hace perder este derecho? Mover el rey, o tocar la casilla de la torre (mover o ser capturada). */
     public boolean isLostBy(Move move) {
         boolean ownKingMoved = move.piece().isKing() && move.piece().isOfSide(side);
         boolean rookCornerTouched = move.from().equals(rookCorner) || move.to().equals(rookCorner);

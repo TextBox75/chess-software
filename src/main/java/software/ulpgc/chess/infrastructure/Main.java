@@ -13,14 +13,6 @@ public class Main {
     // TODO: promociones (implementar bien, necesitamos interfaz)
     // TODO: reloj (se necesita un tick-update)
 
-    // NOTE: documentar arquitectura
-
-    // función towards en square???
-    // board tiene función next, with y without
-    // isPathClear usa towards
-    // dependencia de piece a color
-    // state tiene set de castling rights
-
     static void main() {
         Game game = Game.initial();
         game.play(Square.from(A, Rank.R2), Square.from(B, Rank.R2));

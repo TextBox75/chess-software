@@ -20,7 +20,6 @@ public class FenStateDeserializer {
     }
 
     private Set<CastlingRight> rightsFrom(String field) {
-        // "-" significa que no queda ningún derecho: conjunto vacío
         return field.chars()
                 .filter(symbol -> symbol != '-')
                 .mapToObj(symbol -> CastlingRight.fromFenSymbol((char) symbol))
