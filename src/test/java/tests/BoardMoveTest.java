@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import software.ulpgc.chess.architecture.domain.Board;
 import software.ulpgc.chess.architecture.domain.CastlingRights;
 import software.ulpgc.chess.architecture.domain.Move;
-import software.ulpgc.chess.architecture.domain.MoveValidator;
+import software.ulpgc.chess.architecture.domain.rules.MoveValidator;
 import software.ulpgc.chess.architecture.domain.Piece;
 import software.ulpgc.chess.architecture.domain.Position;
 import software.ulpgc.chess.architecture.domain.Side;

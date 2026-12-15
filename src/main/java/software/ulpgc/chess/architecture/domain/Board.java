@@ -1,6 +1,7 @@
 package software.ulpgc.chess.architecture.domain;
 
 import java.util.Map;
+import java.util.Optional;
 
 public record Board(Map<Square, Piece> pieces) {
 
@@ -8,32 +9,9 @@ public record Board(Map<Square, Piece> pieces) {
         this.pieces = Map.copyOf(pieces);
     }
 
-    public boolean isPathClear(Move move) {
-        if (move.piece().isKnight()) return true;
-        return isPathClear(move.from(), move.to());
-    }
-
-    private boolean isPathClear(Square from, Square to) {
-        SquareDistance distance = new SquareDistance(from, to);
-
-        int stepX = Integer.signum(distance.x());
-        int stepY = Integer.signum(distance.y());
-
-        int currentFile = from.file().ordinal() + stepX;
-        int currentRank = from.rank().ordinal() + stepY;
-
-        while (currentFile != to.file().ordinal() || currentRank != to.rank().ordinal()) {
-            if (pieces.containsKey(Square.of(currentFile, currentRank))) return false;
-            currentFile += stepX;
-            currentRank += stepY;
-        }
-
-        return true;
-    }
-
-    public boolean canOccupySquare(Piece fromPiece, Square to) {
-        Piece toPiece = pieces.get(to);
-        return toPiece == null || (!toPiece.isKing() && fromPiece.isWhite() != toPiece.isWhite());
+    public boolean isPathClear(Square from, Square to) {
+        if (from.equals(to)) return true;
+        return pieceAt(from.towards(to)).isEmpty() && isPathClear(from.towards(to), to);
     }
 
     public boolean isInCheck(Side side) {
@@ -55,8 +33,8 @@ public record Board(Map<Square, Piece> pieces) {
                 });
     }
 
-    public Piece pieceAt(Square square) {
-        return this.pieces.get(square);
+    public Optional<Piece> pieceAt(Square square) {
+        return Optional.ofNullable(pieces.get(square));
     }
 
     private Square findKingSquare(Side side) {

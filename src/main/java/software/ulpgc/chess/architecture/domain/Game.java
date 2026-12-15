@@ -1,5 +1,7 @@
 package software.ulpgc.chess.architecture.domain;
 
+import software.ulpgc.chess.architecture.domain.rules.MoveValidator;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;

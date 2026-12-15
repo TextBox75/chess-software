@@ -3,28 +3,25 @@ package software.ulpgc.chess.architecture.domain;
 import java.util.Arrays;
 
 import static software.ulpgc.chess.architecture.domain.Side.*;
-import static software.ulpgc.chess.architecture.domain.PieceBehaviour.*;
 
 public enum Piece {
-    WhitePawn('P', WhitePawnBehaviour),
-    WhiteKnight('N', KnightBehaviour),
-    WhiteBishop('B', BishopBehaviour),
-    WhiteRook('R', RookBehaviour),
-    WhiteQueen('Q', QueenBehaviour),
-    WhiteKing('K', KingBehaviour),
-    BlackPawn('p', BlackPawnBehaviour),
-    BlackKnight('n', KnightBehaviour),
-    BlackBishop('b', BishopBehaviour),
-    BlackRook('r', RookBehaviour),
-    BlackQueen('q', QueenBehaviour),
-    BlackKing('k', KingBehaviour);
+    WhitePawn('P'),
+    WhiteKnight('N'),
+    WhiteBishop('B'),
+    WhiteRook('R'),
+    WhiteQueen('Q'),
+    WhiteKing('K'),
+    BlackPawn('p'),
+    BlackKnight('n'),
+    BlackBishop('b'),
+    BlackRook('r'),
+    BlackQueen('q'),
+    BlackKing('k');
 
     private final char fenSymbol;
-    private final PieceBehaviour behaviour;
 
-    Piece(char fenSymbol, PieceBehaviour Behaviour) {
+    Piece(char fenSymbol) {
         this.fenSymbol = fenSymbol;
-        this.behaviour = Behaviour;
     }
 
     public static Piece fromFenSymbol(char symbol) {
@@ -32,10 +29,6 @@ public enum Piece {
                 .filter(piece -> piece.fenSymbol == symbol)
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Pieza no encontrada para el símbolo: " + symbol));
-    }
-
-    public PieceBehaviour getBehaviour() {
-        return behaviour;
     }
 
     public boolean isKing() {
@@ -53,6 +46,10 @@ public enum Piece {
     public boolean isPawn() { return this.name().endsWith("Pawn"); }
 
     public boolean isRook() { return this.name().endsWith("Rook"); }
+
+    public boolean isBishop() {  return this.name().endsWith("Rook"); }
+
+    public boolean isQueen() {  return this.name().endsWith("Queen"); }
 
     public Side side() {
         return isWhite() ? WHITE : BLACK;
