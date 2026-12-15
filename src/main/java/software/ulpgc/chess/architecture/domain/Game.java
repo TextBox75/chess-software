@@ -26,6 +26,7 @@ public record Game(
 
         Move move = new Move(from, to, position.board().pieceAt(from));
 
+        // Position nextPosition = new MoveValidator(move).isLegal();
         Position nextPosition = MoveValidator.move(this.position, move);
 
         if (nextPosition.board().equals(this.position.board()) || this.status == CHECKMATE) return this;

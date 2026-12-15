@@ -7,6 +7,29 @@ import java.util.Map;
 import static software.ulpgc.chess.architecture.domain.Square.allSquares;
 
 public final class MoveValidator {
+    private final Position position;
+    private final Move move;
+    private final List<Rule> rules;
+
+    public MoveValidator(Position position, Move move) {
+        this.position = position;
+        this.move = move;
+        this.rules = createRulesFor();
+    }
+
+    private List<Rule> createRulesFor() {
+        return List.of();
+    }
+
+    public boolean isLegal() {
+        for (Rule rule : rules) {
+            if (!rule.isLegal()) return false;
+        }
+        return true;
+    }
+
+    // ========================= prev ===============================
+
     public static Position move(Position position, Move move) {
         if (move.piece() == null || !isMoveLegal(position, move))
             return position;
