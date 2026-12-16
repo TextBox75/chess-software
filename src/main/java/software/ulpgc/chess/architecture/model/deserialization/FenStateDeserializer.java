@@ -1,7 +1,8 @@
-package software.ulpgc.chess.architecture.model;
+package software.ulpgc.chess.architecture.model.deserialization;
 
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.board.Square;
+import software.ulpgc.chess.architecture.model.game.State;
 
 import java.util.Optional;
 import java.util.Set;

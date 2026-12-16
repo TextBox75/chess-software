@@ -1,6 +1,6 @@
 package software.ulpgc.chess.infrastructure;
 
-import software.ulpgc.chess.architecture.model.Game;
+import software.ulpgc.chess.architecture.model.game.Game;
 import software.ulpgc.chess.architecture.model.board.Rank;
 import software.ulpgc.chess.architecture.model.board.Square;
 

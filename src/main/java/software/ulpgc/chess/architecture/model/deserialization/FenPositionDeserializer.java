@@ -1,4 +1,8 @@
-package software.ulpgc.chess.architecture.model;
+package software.ulpgc.chess.architecture.model.deserialization;
+
+import software.ulpgc.chess.architecture.model.board.Board;
+import software.ulpgc.chess.architecture.model.game.Position;
+import software.ulpgc.chess.architecture.model.game.State;
 
 public class FenPositionDeserializer {
     private final FenBoardDeserializer boardDeserializer = new FenBoardDeserializer();

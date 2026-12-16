@@ -3,17 +3,18 @@ package tests;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import software.ulpgc.chess.architecture.model.*;
+import software.ulpgc.chess.architecture.model.board.Board;
 import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.board.Square;
+import software.ulpgc.chess.architecture.model.game.*;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static software.ulpgc.chess.architecture.model.GameStatus.*;
+import static software.ulpgc.chess.architecture.model.game.GameStatus.*;
 import static software.ulpgc.chess.architecture.model.board.Piece.*;
 
 @DisplayName("Tests para Jaque y Jaque Mate")

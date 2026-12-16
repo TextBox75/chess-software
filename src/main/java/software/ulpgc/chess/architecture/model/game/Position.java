@@ -1,5 +1,7 @@
-package software.ulpgc.chess.architecture.model;
+package software.ulpgc.chess.architecture.model.game;
 
+import software.ulpgc.chess.architecture.model.board.Board;
+import software.ulpgc.chess.architecture.model.board.BoardFactory;
 import software.ulpgc.chess.architecture.model.board.Square;
 
 public record Position(Board board, State state) {

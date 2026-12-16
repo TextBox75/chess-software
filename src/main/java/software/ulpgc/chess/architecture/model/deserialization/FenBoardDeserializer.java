@@ -1,5 +1,6 @@
-package software.ulpgc.chess.architecture.model;
+package software.ulpgc.chess.architecture.model.deserialization;
 
+import software.ulpgc.chess.architecture.model.board.Board;
 import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Square;
 

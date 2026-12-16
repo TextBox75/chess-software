@@ -4,8 +4,8 @@ import software.ulpgc.chess.architecture.domain.rules.DifferentSquareRule;
 import software.ulpgc.chess.architecture.domain.rules.MovingPieceExistsRule;
 import software.ulpgc.chess.architecture.domain.rules.OpponentCaptureRule;
 import software.ulpgc.chess.architecture.domain.rules.PieceMovementRule;
-import software.ulpgc.chess.architecture.model.Move;
-import software.ulpgc.chess.architecture.model.Position;
+import software.ulpgc.chess.architecture.model.game.Move;
+import software.ulpgc.chess.architecture.model.game.Position;
 
 import java.util.List;
 

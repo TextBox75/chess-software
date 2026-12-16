@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.model;
+package software.ulpgc.chess.architecture.model.game;
 
 import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Square;

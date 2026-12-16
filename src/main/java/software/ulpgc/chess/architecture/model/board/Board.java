@@ -1,8 +1,6 @@
-package software.ulpgc.chess.architecture.model;
+package software.ulpgc.chess.architecture.model.board;
 
-import software.ulpgc.chess.architecture.model.board.Piece;
-import software.ulpgc.chess.architecture.model.board.Side;
-import software.ulpgc.chess.architecture.model.board.Square;
+import software.ulpgc.chess.architecture.model.game.Move;
 
 import java.util.Map;
 import java.util.Optional;

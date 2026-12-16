@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.model;
+package software.ulpgc.chess.architecture.model.game;
 
 public record ChessClock(ColorClock whiteClock, ColorClock blackClock) {
     public static ChessClock initial() {

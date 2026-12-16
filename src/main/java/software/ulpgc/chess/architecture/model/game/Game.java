@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.model;
+package software.ulpgc.chess.architecture.model.game;
 
 import software.ulpgc.chess.architecture.domain.MoveValidator;
 import software.ulpgc.chess.architecture.model.board.Side;
@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static software.ulpgc.chess.architecture.model.GameStatus.*;
+import static software.ulpgc.chess.architecture.model.game.GameStatus.*;
 
 public record Game(
         Position position,

@@ -1,8 +1,8 @@
 package software.ulpgc.chess.architecture.domain.rules.piecemoves;
 
-import software.ulpgc.chess.architecture.model.Move;
-import software.ulpgc.chess.architecture.model.Position;
-import software.ulpgc.chess.architecture.domain.rules.Rule;
+import software.ulpgc.chess.architecture.domain.Rule;
+import software.ulpgc.chess.architecture.model.game.Move;
+import software.ulpgc.chess.architecture.model.game.Position;
 
 public class BishopMovementRule implements Rule {
     private final Position position;
