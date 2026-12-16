@@ -1,4 +1,7 @@
-package software.ulpgc.chess.architecture.domain;
+package software.ulpgc.chess.architecture.model;
+
+import software.ulpgc.chess.architecture.model.board.Piece;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.HashMap;
 import java.util.Map;

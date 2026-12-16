@@ -1,12 +1,14 @@
-package software.ulpgc.chess.architecture.domain;
+package software.ulpgc.chess.architecture.model;
 
-import software.ulpgc.chess.architecture.domain.rules.MoveValidator;
+import software.ulpgc.chess.architecture.domain.MoveValidator;
+import software.ulpgc.chess.architecture.model.board.Side;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static software.ulpgc.chess.architecture.domain.GameStatus.*;
+import static software.ulpgc.chess.architecture.model.GameStatus.*;
 
 public record Game(
         Position position,
@@ -28,8 +30,10 @@ public record Game(
 
         Move move = new Move(from, to, position.board().pieceAt(from));
 
-        // Position nextPosition = new MoveValidator(move).isLegal();
-        Position nextPosition = MoveValidator.move(this.position, move);
+        Position nextPosition = this.position;
+        if (new MoveValidator(this.position).isLegal(move)) {
+            nextPosition = new Position()
+        }
 
         if (nextPosition.board().equals(this.position.board()) || this.status == CHECKMATE) return this;
 
@@ -46,14 +50,10 @@ public record Game(
         boolean inCheck = position.board().isInCheck(oppositeSide);
 
         if (inCheck) {
-            if (!MoveValidator.hasLegalMove(this.position, oppositeSide, getLastMove())) return CHECKMATE;
+            //if (new MoveValidator(position).) return CHECKMATE;
             return CHECK;
         }
 
         return PLAYING;
-    }
-
-    private Move getLastMove() {
-        return this.moveHistory.getLast();
     }
 }

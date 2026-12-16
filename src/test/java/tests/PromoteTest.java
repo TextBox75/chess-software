@@ -2,18 +2,21 @@ package tests;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import software.ulpgc.chess.architecture.domain.*;
 import software.ulpgc.chess.architecture.domain.rules.MoveValidator;
+import software.ulpgc.chess.architecture.model.*;
+import software.ulpgc.chess.architecture.model.board.Piece;
+import software.ulpgc.chess.architecture.model.board.Side;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static software.ulpgc.chess.architecture.domain.GameStatus.CHECK;
-import static software.ulpgc.chess.architecture.domain.GameStatus.PLAYING;
-import static software.ulpgc.chess.architecture.domain.Piece.*;
-import static software.ulpgc.chess.architecture.domain.Rank.*;
+import static software.ulpgc.chess.architecture.model.GameStatus.CHECK;
+import static software.ulpgc.chess.architecture.model.GameStatus.PLAYING;
+import static software.ulpgc.chess.architecture.model.board.Piece.*;
+import static software.ulpgc.chess.architecture.model.board.Rank.*;
 
 class PromoteTest {
 

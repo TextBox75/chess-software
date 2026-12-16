@@ -1,19 +1,18 @@
-package software.ulpgc.chess.architecture.domain.rules;
+package software.ulpgc.chess.architecture.domain;
 
-import software.ulpgc.chess.architecture.domain.*;
+import software.ulpgc.chess.architecture.domain.rules.DifferentSquareRule;
+import software.ulpgc.chess.architecture.domain.rules.MovingPieceExistsRule;
+import software.ulpgc.chess.architecture.domain.rules.OpponentCaptureRule;
+import software.ulpgc.chess.architecture.domain.rules.PieceMovementRule;
+import software.ulpgc.chess.architecture.model.Move;
+import software.ulpgc.chess.architecture.model.Position;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-
-import static software.ulpgc.chess.architecture.domain.Square.allSquares;
 
 public final class MoveValidator {
-    private final Position position;
     private final List<Rule> rules;
 
     public MoveValidator(Position position) {
-        this.position = position;
         this.rules = createRulesFor(position);
     }
 

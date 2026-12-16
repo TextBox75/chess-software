@@ -1,10 +1,13 @@
-package software.ulpgc.chess.architecture.domain;
+package software.ulpgc.chess.architecture.model;
+
+import software.ulpgc.chess.architecture.model.board.Piece;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.Map;
 
-import static software.ulpgc.chess.architecture.domain.File.*;
-import static software.ulpgc.chess.architecture.domain.Piece.*;
-import static software.ulpgc.chess.architecture.domain.Rank.*;
+import static software.ulpgc.chess.architecture.model.board.File.*;
+import static software.ulpgc.chess.architecture.model.board.Piece.*;
+import static software.ulpgc.chess.architecture.model.board.Rank.*;
 
 public class BoardFactory {
 

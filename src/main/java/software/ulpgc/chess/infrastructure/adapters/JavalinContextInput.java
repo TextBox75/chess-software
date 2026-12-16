@@ -1,7 +1,7 @@
 package software.ulpgc.chess.infrastructure.adapters;
 
 import io.javalin.http.Context;
-import software.ulpgc.chess.architecture.domain.Operation;
+import software.ulpgc.chess.architecture.model.Operation;
 
 public class JavalinContextInput implements Operation.Input {
     private final Context context;

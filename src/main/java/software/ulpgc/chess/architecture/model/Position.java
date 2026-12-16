@@ -1,4 +1,6 @@
-package software.ulpgc.chess.architecture.domain;
+package software.ulpgc.chess.architecture.model;
+
+import software.ulpgc.chess.architecture.model.board.Square;
 
 public record Position(Board board, State state) {
     public static Position initial() {

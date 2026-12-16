@@ -1,8 +1,8 @@
-package software.ulpgc.chess.architecture.domain;
+package software.ulpgc.chess.architecture.model.board;
 
 import java.util.Arrays;
 
-import static software.ulpgc.chess.architecture.domain.Side.*;
+import static software.ulpgc.chess.architecture.model.board.Side.*;
 
 public enum Piece {
     WhitePawn('P'),

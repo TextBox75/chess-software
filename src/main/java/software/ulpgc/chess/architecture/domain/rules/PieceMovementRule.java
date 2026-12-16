@@ -1,7 +1,8 @@
 package software.ulpgc.chess.architecture.domain.rules;
 
-import software.ulpgc.chess.architecture.domain.Move;
-import software.ulpgc.chess.architecture.domain.Position;
+import software.ulpgc.chess.architecture.domain.Rule;
+import software.ulpgc.chess.architecture.model.Move;
+import software.ulpgc.chess.architecture.model.Position;
 import software.ulpgc.chess.architecture.domain.rules.piecemoves.*;
 
 import java.util.List;

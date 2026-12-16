@@ -1,10 +1,10 @@
 package software.ulpgc.chess.architecture.domain.rules;
 
 import org.jetbrains.annotations.NotNull;
-import software.ulpgc.chess.architecture.domain.Move;
-import software.ulpgc.chess.architecture.domain.Piece;
-import software.ulpgc.chess.architecture.domain.Position;
-import software.ulpgc.chess.architecture.domain.Side;
+import software.ulpgc.chess.architecture.model.Move;
+import software.ulpgc.chess.architecture.model.board.Piece;
+import software.ulpgc.chess.architecture.model.Position;
+import software.ulpgc.chess.architecture.model.board.Side;
 
 import java.util.Optional;
 

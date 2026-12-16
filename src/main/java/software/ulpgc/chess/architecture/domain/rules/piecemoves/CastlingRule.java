@@ -1,8 +1,8 @@
 package software.ulpgc.chess.architecture.domain.rules.piecemoves;
 
-import software.ulpgc.chess.architecture.domain.Move;
-import software.ulpgc.chess.architecture.domain.Position;
-import software.ulpgc.chess.architecture.domain.Square;
+import software.ulpgc.chess.architecture.model.Move;
+import software.ulpgc.chess.architecture.model.Position;
+import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.domain.rules.Rule;
 
 public class CastlingRule implements Rule {

@@ -1,10 +1,10 @@
 package software.ulpgc.chess.infrastructure;
 
-import software.ulpgc.chess.architecture.domain.Game;
-import software.ulpgc.chess.architecture.domain.Rank;
-import software.ulpgc.chess.architecture.domain.Square;
+import software.ulpgc.chess.architecture.model.Game;
+import software.ulpgc.chess.architecture.model.board.Rank;
+import software.ulpgc.chess.architecture.model.board.Square;
 
-import static software.ulpgc.chess.architecture.domain.File.*;
+import static software.ulpgc.chess.architecture.model.board.File.*;
 
 public class Main {
 

@@ -3,23 +3,23 @@ package tests;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import software.ulpgc.chess.architecture.domain.Board;
+import software.ulpgc.chess.architecture.model.Board;
 import software.ulpgc.chess.architecture.domain.CastlingRights;
-import software.ulpgc.chess.architecture.domain.Move;
+import software.ulpgc.chess.architecture.model.Move;
 import software.ulpgc.chess.architecture.domain.rules.MoveValidator;
-import software.ulpgc.chess.architecture.domain.Piece;
-import software.ulpgc.chess.architecture.domain.Position;
-import software.ulpgc.chess.architecture.domain.Side;
-import software.ulpgc.chess.architecture.domain.Square;
-import software.ulpgc.chess.architecture.domain.BoardFactory;
-import software.ulpgc.chess.architecture.domain.State;
+import software.ulpgc.chess.architecture.model.board.Piece;
+import software.ulpgc.chess.architecture.model.Position;
+import software.ulpgc.chess.architecture.model.board.Side;
+import software.ulpgc.chess.architecture.model.board.Square;
+import software.ulpgc.chess.architecture.model.BoardFactory;
+import software.ulpgc.chess.architecture.model.State;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static software.ulpgc.chess.architecture.domain.Piece.*;
+import static software.ulpgc.chess.architecture.model.board.Piece.*;
 
 @DisplayName("Tests unitarios rigurosos para MoveValidator sobre Position")
 class BoardMoveTest {

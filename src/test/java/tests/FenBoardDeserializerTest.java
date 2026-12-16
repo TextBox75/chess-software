@@ -3,11 +3,11 @@ package tests;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import software.ulpgc.chess.architecture.domain.BoardFactory;
-import software.ulpgc.chess.architecture.domain.FenBoardDeserializer;
-import software.ulpgc.chess.architecture.domain.Board;
-import software.ulpgc.chess.architecture.domain.Piece;
-import software.ulpgc.chess.architecture.domain.Square;
+import software.ulpgc.chess.architecture.model.BoardFactory;
+import software.ulpgc.chess.architecture.model.FenBoardDeserializer;
+import software.ulpgc.chess.architecture.model.Board;
+import software.ulpgc.chess.architecture.model.board.Piece;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
