@@ -24,6 +24,12 @@ public record Square(File file, Rank rank) {
         return Square.at(File.values()[file], Rank.values()[rank]);
     }
 
+    public static Square at(String value) {
+        File file = File.of(value.charAt(0));
+        Rank rank = Rank.of(value.charAt(1));
+        return new Square(file, rank);
+    }
+
     public static List<Square> allSquares() {
         return Arrays.stream(File.values())
                 .flatMap(file -> Arrays.stream(Rank.values()).map(rank -> new Square(file, rank)))

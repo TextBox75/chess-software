@@ -28,11 +28,11 @@ public record Game(
 
     public Game play(Square from, Square to) {
 
-        Move move = new Move(from, to, position.board().pieceAt(from));
+        Move move = new Move(from, to);
 
         Position nextPosition = this.position;
         if (new MoveValidator(this.position).isLegal(move)) {
-            nextPosition = new Position()
+            nextPosition = new Position(this.position.board().next(from, to), this.position.state());
         }
 
         if (nextPosition.board().equals(this.position.board()) || this.status == CHECKMATE) return this;
@@ -47,7 +47,7 @@ public record Game(
 
     private GameStatus checkGameStatus(Position position) {
         Side oppositeSide = this.position.state().side().opposite();
-        boolean inCheck = position.board().isInCheck(oppositeSide);
+        boolean inCheck = position.isInCheck();
 
         if (inCheck) {
             //if (new MoveValidator(position).) return CHECKMATE;

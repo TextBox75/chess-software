@@ -1,14 +1,74 @@
 package software.ulpgc.chess.architecture.model.board;
 
-import software.ulpgc.chess.architecture.model.game.Move;
-
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import static software.ulpgc.chess.architecture.model.board.Piece.*;
+
 public record Board(Map<Square, Piece> pieces) {
 
-    public Board(Map<Square, Piece> pieces) {
-        this.pieces = Map.copyOf(pieces);
+    public Board {
+        pieces = Map.copyOf(pieces);
+    }
+
+    public static Board initial() {
+        return new Board(Map.ofEntries(
+                Map.entry(Square.at("a1"), WhiteRook),
+                Map.entry(Square.at("b1"), WhiteKnight),
+                Map.entry(Square.at("c1"), WhiteBishop),
+                Map.entry(Square.at("d1"), WhiteQueen),
+                Map.entry(Square.at("e1"), WhiteKing),
+                Map.entry(Square.at("f1"), WhiteBishop),
+                Map.entry(Square.at("g1"), WhiteKnight),
+                Map.entry(Square.at("h1"), WhiteRook),
+                Map.entry(Square.at("a2"), WhitePawn),
+                Map.entry(Square.at("b2"), WhitePawn),
+                Map.entry(Square.at("c2"), WhitePawn),
+                Map.entry(Square.at("d2"), WhitePawn),
+                Map.entry(Square.at("e2"), WhitePawn),
+                Map.entry(Square.at("f2"), WhitePawn),
+                Map.entry(Square.at("g2"), WhitePawn),
+                Map.entry(Square.at("h2"), WhitePawn),
+                Map.entry(Square.at("a7"), BlackPawn),
+                Map.entry(Square.at("b7"), BlackPawn),
+                Map.entry(Square.at("c7"), BlackPawn),
+                Map.entry(Square.at("d7"), BlackPawn),
+                Map.entry(Square.at("e7"), BlackPawn),
+                Map.entry(Square.at("f7"), BlackPawn),
+                Map.entry(Square.at("g7"), BlackPawn),
+                Map.entry(Square.at("h7"), BlackPawn),
+                Map.entry(Square.at("a8"), BlackRook),
+                Map.entry(Square.at("b8"), BlackKnight),
+                Map.entry(Square.at("c8"), BlackBishop),
+                Map.entry(Square.at("d8"), BlackQueen),
+                Map.entry(Square.at("e8"), BlackKing),
+                Map.entry(Square.at("f8"), BlackBishop),
+                Map.entry(Square.at("g8"), BlackKnight),
+                Map.entry(Square.at("h8"), BlackRook)
+        ));
+    }
+
+    public Optional<Piece> pieceAt(Square square) {
+        return Optional.ofNullable(pieces.get(square));
+    }
+
+    public Optional<Square> find(Piece piece) {
+        return pieces.entrySet().stream()
+                .filter(entry -> entry.getValue() == piece)
+                .map(Map.Entry::getKey)
+                .findFirst();
+    }
+
+    public Board next(Square from, Square to) {
+        return next(from, to, pieceAt(from).orElse(null));
+    }
+
+    public Board next(Square from, Square to, Piece piece) {
+        Map<Square, Piece> pieces = new HashMap<>(this.pieces);
+        pieces.remove(from);
+        pieces.put(to, piece);
+        return new Board(pieces);
     }
 
     public boolean isPathClear(Square from, Square to) {
@@ -16,34 +76,16 @@ public record Board(Map<Square, Piece> pieces) {
         return pieceAt(from.towards(to)).isEmpty() && isPathClear(from.towards(to), to);
     }
 
-    public boolean isInCheck(Side side) {
-        Square kingSquare = findKingSquare(side);
-        return isSquareAttacked(kingSquare, side.opposite());
+    public Board with(Square square, Piece piece) {
+        Map<Square, Piece> pieces = new HashMap<>(this.pieces);
+        pieces.put(square, piece);
+        return new Board(pieces);
     }
 
-    public boolean isSquareAttacked(Square targetSquare, Side attackingSide) {
-        return pieces.entrySet().stream()
-                .filter(entry -> entry.getValue().isOfSide(attackingSide))
-                .anyMatch(entry -> {
-                    Square originSquare = entry.getKey();
-                    Piece piece = entry.getValue();
-
-                    Move move = new Move(originSquare, targetSquare, piece);
-
-                    return piece.getBehaviour().isAttackValid(originSquare, targetSquare)
-                            && isPathClear(move);
-                });
+    public Board without(Square square) {
+        Map<Square, Piece> pieces = new HashMap<>(this.pieces);
+        pieces.remove(square);
+        return new Board(pieces);
     }
 
-    public Optional<Piece> pieceAt(Square square) {
-        return Optional.ofNullable(pieces.get(square));
-    }
-
-    private Square findKingSquare(Side side) {
-        return pieces.entrySet().stream()
-                .filter(entry -> entry.getValue().isKing() && entry.getValue().isOfSide(side))
-                .map(Map.Entry::getKey)
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException("Rey no encontrado en el tablero"));
-    }
 }

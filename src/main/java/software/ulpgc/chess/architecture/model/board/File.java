@@ -1,5 +1,7 @@
 package software.ulpgc.chess.architecture.model.board;
 
+import java.util.Arrays;
+
 public enum File {
     A('a'),
     B('b'),
@@ -18,5 +20,9 @@ public enum File {
 
     public char symbol() {
         return this.symbol;
+    }
+
+    public static File of(char value) {
+        return Arrays.stream(File.values()).filter(f -> f.symbol == value).findFirst().orElse(null);
     }
 }

@@ -1,5 +1,7 @@
 package software.ulpgc.chess.architecture.model.board;
 
+import java.util.Arrays;
+
 public enum Rank {
     R1('1'),
     R2('2'),
@@ -18,5 +20,9 @@ public enum Rank {
 
     public char symbol() {
         return this.symbol;
+    }
+
+    public static Rank of(char value) {
+        return Arrays.stream(Rank.values()).filter(r -> r.symbol == value).findFirst().orElse(null);
     }
 }

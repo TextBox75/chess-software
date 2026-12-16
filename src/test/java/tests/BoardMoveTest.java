@@ -11,7 +11,6 @@ import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.game.Position;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.board.Square;
-import software.ulpgc.chess.architecture.model.board.BoardFactory;
 import software.ulpgc.chess.architecture.model.game.State;
 
 import java.util.HashMap;

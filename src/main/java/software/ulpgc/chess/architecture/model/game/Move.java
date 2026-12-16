@@ -1,9 +1,8 @@
 package software.ulpgc.chess.architecture.model.game;
 
-import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Square;
 
-public record Move(Square from, Square to, java.util.Optional<Piece> piece) {
+public record Move(Square from, Square to) {
     public int rankDifference() {
         return Math.abs(to().rankIndex() - from().rankIndex());
     }
