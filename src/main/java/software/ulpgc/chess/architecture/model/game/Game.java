@@ -42,7 +42,7 @@ public record Game(
     }
 
     private GameStatus checkGameStatus(Position position) {
-        boolean inCheck = new AttackDetector(position).isInCheck();
+        boolean inCheck = new AttackDetector(position).isInCheck(position.state().side());
 
         if (inCheck) {
             return CHECK;

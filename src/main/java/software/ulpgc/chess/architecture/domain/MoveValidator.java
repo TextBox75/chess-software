@@ -1,9 +1,6 @@
 package software.ulpgc.chess.architecture.domain;
 
-import software.ulpgc.chess.architecture.domain.rules.DifferentSquareRule;
-import software.ulpgc.chess.architecture.domain.rules.MovingPieceExistsRule;
-import software.ulpgc.chess.architecture.domain.rules.OpponentCaptureRule;
-import software.ulpgc.chess.architecture.domain.rules.PieceMovementRule;
+import software.ulpgc.chess.architecture.domain.rules.*;
 import software.ulpgc.chess.architecture.model.game.Move;
 import software.ulpgc.chess.architecture.model.game.Position;
 
@@ -21,6 +18,7 @@ public final class MoveValidator {
                 new DifferentSquareRule(),
                 new MovingPieceExistsRule(position),
                 new OpponentCaptureRule(position),
+                new ValidMoveRule(position),
                 new PieceMovementRule(position)
         );
     }

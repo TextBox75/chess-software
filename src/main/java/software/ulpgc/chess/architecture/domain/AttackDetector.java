@@ -20,8 +20,8 @@ public class AttackDetector {
         return new PieceMovementRule(position);
     }
 
-    public boolean isInCheck() {
-        Piece king = this.position.state().side() == Side.WHITE ? Piece.WhiteKing : Piece.BlackKing;
+    public boolean isInCheck(Side side) {
+        Piece king = side == Side.WHITE ? Piece.WhiteKing : Piece.BlackKing;
         return this.position.board().find(king)
                 .map(this::isSquareAttacked)
                 .orElse(false);

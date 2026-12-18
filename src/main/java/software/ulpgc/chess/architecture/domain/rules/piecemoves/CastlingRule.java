@@ -40,7 +40,7 @@ public class CastlingRule implements Rule {
     }
 
     private boolean isKingInCheck() {
-        return new AttackDetector(this.position).isInCheck();
+        return new AttackDetector(this.position).isInCheck(this.position.state().side());
     }
 
     private boolean passesThroughAttackedSquare(Move move) {

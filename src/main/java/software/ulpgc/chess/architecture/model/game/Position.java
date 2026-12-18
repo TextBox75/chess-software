@@ -10,7 +10,8 @@ public record Position(Board board, State state) {
 
     public Position next(Move move) {
         return new Position(this.board().next(move.from(), move.to()),
-                this.state().next(CastlingRightUpdate.revokedBy(move, this.board.pieceAt(move.from()))));
+                this.state().next(CastlingRightUpdate.revokedBy(move, this.board.pieceAt(move.from())),
+                        EnPassantUpdate.fetchTargetSquare(move, this.board.pieceAt(move.from()))));
     }
 
     public boolean canCastleKingSide() {

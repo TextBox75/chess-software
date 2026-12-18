@@ -75,4 +75,16 @@ public record Board(Map<Square, Piece> pieces) {
         if (from.equals(to)) return true;
         return pieceAt(from.towards(to)).isEmpty() && isPathClear(from.towards(to), to);
     }
+
+    public Board with(Square square, Piece piece) {
+        Map<Square, Piece> pieces = new HashMap<>(this.pieces);
+        pieces.put(square, piece);
+        return new Board(pieces);
+    }
+
+    public Board without(Square square) {
+        Map<Square, Piece> pieces = new HashMap<>(this.pieces);
+        pieces.remove(square);
+        return new Board(pieces);
+    }
 }
