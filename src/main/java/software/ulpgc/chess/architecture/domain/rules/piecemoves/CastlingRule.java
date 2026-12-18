@@ -1,5 +1,6 @@
 package software.ulpgc.chess.architecture.domain.rules.piecemoves;
 
+import software.ulpgc.chess.architecture.domain.AttackDetector;
 import software.ulpgc.chess.architecture.domain.Rule;
 import software.ulpgc.chess.architecture.model.game.Move;
 import software.ulpgc.chess.architecture.model.game.Position;
@@ -28,9 +29,9 @@ public class CastlingRule implements Rule {
     }
 
     private boolean hasCastlingRights(Move move) {
-        return isKingside(move)
+        return isKingSide(move)
                 ? position.canCastleKingSide()
-                : position.canCastleQueenside();
+                : position.canCastleQueenSide();
     }
 
     private boolean isPathClear(Move move) {
@@ -39,25 +40,25 @@ public class CastlingRule implements Rule {
     }
 
     private boolean isKingInCheck() {
-        return position.isInCheck();
+        return new AttackDetector(this.position).isInCheck();
     }
 
     private boolean passesThroughAttackedSquare(Move move) {
         Square crossedSquare = crossedSquareFor(move);
-        return position.isSquareAttacked(crossedSquare);
+        return new AttackDetector(this.position).isSquareAttacked(crossedSquare);
     }
 
-    private boolean isKingside(Move move) {
+    private boolean isKingSide(Move move) {
         return move.to().fileIndex() > move.from().fileIndex();
     }
 
     private Square crossedSquareFor(Move move) {
-        int step = isKingside(move) ? 1 : -1;
+        int step = isKingSide(move) ? 1 : -1;
         return Square.at(move.from().fileIndex() + step, move.from().rankIndex());
     }
 
     private Square rookSquareFor(Move move) {
-        int rookFile = isKingside(move) ? 7 : 0;
+        int rookFile = isKingSide(move) ? 7 : 0;
         return Square.at(rookFile, move.from().rankIndex());
     }
 

@@ -9,4 +9,9 @@ public record State(Side side, Set<CastlingRight> castlingRights) {
     public static State initial() {
         return new State(Side.WHITE, CastlingRight.all());
     }
+
+    public State next(Set<CastlingRight> revokedRights) {
+        this.castlingRights.removeAll(revokedRights);
+        return new State(side.opposite(), Set.copyOf(this.castlingRights));
+    }
 }
