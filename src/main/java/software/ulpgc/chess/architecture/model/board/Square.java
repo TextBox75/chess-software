@@ -30,7 +30,7 @@ public record Square(File file, Rank rank) {
         return new Square(file, rank);
     }
 
-    public static List<Square> allSquares() {
+    public static List<Square> all() {
         return Arrays.stream(File.values())
                 .flatMap(file -> Arrays.stream(Rank.values()).map(rank -> new Square(file, rank)))
                 .toList();

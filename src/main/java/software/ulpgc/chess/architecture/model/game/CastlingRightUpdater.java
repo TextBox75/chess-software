@@ -8,7 +8,13 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-public class CastlingRightUpdate {
+public class CastlingRightUpdater implements StateUpdater {
+
+    @Override
+    public State update(State current, Position position, Move move) {
+        return null;
+    }
+
 
     public static Set<CastlingRight> revokedBy(Move move, Optional<Piece> moved) {
         Set<CastlingRight> revoked = new HashSet<>();
