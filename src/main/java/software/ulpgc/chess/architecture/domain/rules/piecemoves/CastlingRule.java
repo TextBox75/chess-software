@@ -42,12 +42,12 @@ public class CastlingRule implements Rule {
     }
 
     private boolean isKingInCheck() {
-        return this.attackDetector.isInCheck(this.position.state().side());
+        return this.attackDetector.isInCheck(position, position.state().side());
     }
 
     private boolean passesThroughAttackedSquare(Move move) {
         Square crossedSquare = crossedSquareFor(move);
-        return this.attackDetector.isSquareAttacked(crossedSquare);
+        return this.attackDetector.isSquareAttacked(position, crossedSquare);
     }
 
     private boolean isKingSide(Move move) {

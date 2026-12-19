@@ -44,7 +44,7 @@ public class PieceMovementRule implements Rule {
 
     private List<Rule> specialRulesFor(Position position) {
         return List.of(
-                new CastlingRule(position, new AttackDetector(position)),
+                new CastlingRule(position, new AttackDetector()),
                 new EnPassantRule(position)
         );
     }

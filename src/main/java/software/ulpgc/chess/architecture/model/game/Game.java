@@ -48,7 +48,7 @@ public record Game(
     private GameStatus checkGameStatus(Position position) {
 
         GameStatusContext context = new GameStatusContext(
-                new AttackDetector(position).isInCheck(position.state().side()),
+                new AttackDetector().isInCheck(this.position, this.position.state().side()),
                 new MoveChecker(position).hasAnyLegalMove()
         );
 

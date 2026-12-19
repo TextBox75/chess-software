@@ -8,28 +8,17 @@ import software.ulpgc.chess.architecture.model.game.Move;
 import software.ulpgc.chess.architecture.model.game.Position;
 
 public class AttackDetector {
-    private final Position position;
-    private final Rule pieceRules;
-
-    public AttackDetector(Position position) {
-        this.position = position;
-        this.pieceRules = createRulesFor(position);
-    }
-
-    private Rule createRulesFor(Position position) {
-        return new PieceMovementRule(position);
-    }
-
-    public boolean isInCheck(Side side) {
+    public boolean isInCheck(Position position, Side side) {
         Piece king = side == Side.WHITE ? Piece.WhiteKing : Piece.BlackKing;
-        return this.position.board().find(king)
-                .map(this::isSquareAttacked)
+        return position.board().find(king)
+                .map(s -> isSquareAttacked(position, s))
                 .orElse(false);
     }
 
-    public boolean isSquareAttacked(Square square) {
-        return this.position.board().pieces().entrySet().stream()
-                .filter(e -> e.getValue().side() == this.position.state().side())
+    public boolean isSquareAttacked(Position position, Square square) {
+        Rule pieceRules = new PieceMovementRule(position);
+        return position.board().pieces().entrySet().stream()
+                .filter(e -> e.getValue().side() == position.state().side())
                 .anyMatch(e -> pieceRules.isLegal(new Move(e.getKey(), square)));
     }
 }
