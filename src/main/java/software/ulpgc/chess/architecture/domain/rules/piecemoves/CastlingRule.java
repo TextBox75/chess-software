@@ -8,9 +8,11 @@ import software.ulpgc.chess.architecture.model.board.Square;
 
 public class CastlingRule implements Rule {
     private final Position position;
+    private final AttackDetector attackDetector;
 
-    public CastlingRule(Position position) {
+    public CastlingRule(Position position, AttackDetector attackDetector) {
         this.position = position;
+        this.attackDetector = attackDetector;
     }
 
     @Override
@@ -40,12 +42,12 @@ public class CastlingRule implements Rule {
     }
 
     private boolean isKingInCheck() {
-        return new AttackDetector(this.position).isInCheck(this.position.state().side());
+        return this.attackDetector.isInCheck(this.position.state().side());
     }
 
     private boolean passesThroughAttackedSquare(Move move) {
         Square crossedSquare = crossedSquareFor(move);
-        return new AttackDetector(this.position).isSquareAttacked(crossedSquare);
+        return this.attackDetector.isSquareAttacked(crossedSquare);
     }
 
     private boolean isKingSide(Move move) {

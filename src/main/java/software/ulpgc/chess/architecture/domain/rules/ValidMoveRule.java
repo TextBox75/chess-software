@@ -8,14 +8,15 @@ import software.ulpgc.chess.architecture.model.game.Position;
 public class ValidMoveRule implements Rule {
 
     private final Position position;
+    private final AttackDetector attackDetector;
 
-    public ValidMoveRule(Position position) {
+    public ValidMoveRule(Position position, AttackDetector attackDetector) {
         this.position = position;
+        this.attackDetector = attackDetector;
     }
 
     @Override
     public boolean isLegal(Move move) {
-        Position nextPosition = position.next(move);
-        return !new AttackDetector(nextPosition).isInCheck(this.position.state().side());
+        return !this.attackDetector.isInCheck(this.position.state().side());
     }
 }

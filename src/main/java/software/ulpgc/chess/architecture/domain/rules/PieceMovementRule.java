@@ -1,5 +1,6 @@
 package software.ulpgc.chess.architecture.domain.rules;
 
+import software.ulpgc.chess.architecture.domain.AttackDetector;
 import software.ulpgc.chess.architecture.domain.Rule;
 import software.ulpgc.chess.architecture.model.game.Move;
 import software.ulpgc.chess.architecture.model.game.Position;
@@ -43,7 +44,7 @@ public class PieceMovementRule implements Rule {
 
     private List<Rule> specialRulesFor(Position position) {
         return List.of(
-                new CastlingRule(position),
+                new CastlingRule(position, new AttackDetector(position)),
                 new EnPassantRule(position)
         );
     }

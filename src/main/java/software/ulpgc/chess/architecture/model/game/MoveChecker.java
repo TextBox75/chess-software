@@ -7,8 +7,8 @@ import software.ulpgc.chess.architecture.model.board.Square;
 import java.util.List;
 import java.util.Map;
 
-public class MoveChecker {
-    public boolean hasAnyLegalMove(Position position) {
+public record MoveChecker(Position position) {
+    public boolean hasAnyLegalMove() {
         Side currentSide = position.state().side();
         MoveValidator validator = new MoveValidator(position);
 

@@ -8,9 +8,8 @@ import static software.ulpgc.chess.architecture.model.game.GameStatus.CHECKMATE;
 
 public class CheckmateStatusSolver implements GameStatusSolver {
     @Override
-    public Optional<GameStatus> solve(Position position) {
-        if (new AttackDetector(position).isInCheck(position.state().side()) &&
-                !new MoveChecker().hasAnyLegalMove(position)) return Optional.of(CHECKMATE);
+    public Optional<GameStatus> solve(GameStatusContext context) {
+        if (context.inCheck() && !context.hasLegalMoves()) return Optional.of(CHECKMATE);
         return Optional.empty();
     }
 }

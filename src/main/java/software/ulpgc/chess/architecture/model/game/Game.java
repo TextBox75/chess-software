@@ -1,5 +1,6 @@
 package software.ulpgc.chess.architecture.model.game;
 
+import software.ulpgc.chess.architecture.domain.AttackDetector;
 import software.ulpgc.chess.architecture.domain.MoveValidator;
 import software.ulpgc.chess.architecture.model.board.Square;
 
@@ -45,8 +46,14 @@ public record Game(
     }
 
     private GameStatus checkGameStatus(Position position) {
+
+        GameStatusContext context = new GameStatusContext(
+                new AttackDetector(position).isInCheck(position.state().side()),
+                new MoveChecker(position).hasAnyLegalMove()
+        );
+
         return SOLVERS.stream()
-                .map(resolver -> resolver.solve(position))
+                .map(resolver -> resolver.solve(context))
                 .flatMap(Optional::stream)
                 .findFirst()
                 .orElse(PLAYING);
