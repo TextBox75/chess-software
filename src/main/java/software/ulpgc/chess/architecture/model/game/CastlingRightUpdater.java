@@ -12,15 +12,15 @@ public class CastlingRightUpdater implements StateUpdater {
 
     @Override
     public State update(State current, Position position, Move move) {
-        return null;
+        Set<CastlingRight> revoked = revokedBy(move, position.board().pieceAt(move.from()));
+        return current.next(revoked, current.enPassantTarget());
     }
-
 
     public static Set<CastlingRight> revokedBy(Move move, Optional<Piece> moved) {
         Set<CastlingRight> revoked = new HashSet<>();
         if (moved.get().isKing()) revoked.addAll(rightsOf(moved.get().side()));
-        revoked.addAll(rightsTiedTo(move.from()));   // se mueve una torre
-        revoked.addAll(rightsTiedTo(move.to()));     // capturan una torre
+        revoked.addAll(rightsTiedTo(move.from()));
+        revoked.addAll(rightsTiedTo(move.to()));
         return revoked;
     }
 

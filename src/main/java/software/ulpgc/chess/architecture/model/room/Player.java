@@ -1,4 +1,4 @@
 package software.ulpgc.chess.architecture.model.room;
 
-public class RoomCode {
+public record Player(int id) {
 }

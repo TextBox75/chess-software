@@ -8,7 +8,13 @@ import software.ulpgc.chess.architecture.model.game.Move;
 import software.ulpgc.chess.architecture.model.game.Position;
 
 public class AttackDetector {
-    public boolean isInCheck(Position position, Side side) {
+    private final Position position;
+
+    public AttackDetector(Position position) {
+        this.position = position;
+    }
+
+    public boolean isInCheck(Side side) {
         Piece king = side == Side.WHITE ? Piece.WhiteKing : Piece.BlackKing;
         return position.board().find(king)
                 .map(s -> isSquareAttacked(position, s))

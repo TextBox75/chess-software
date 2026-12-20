@@ -17,6 +17,6 @@ public class ValidMoveRule implements Rule {
 
     @Override
     public boolean isLegal(Move move) {
-        return !this.attackDetector.isInCheck(this.position, this.position.state().side());
+        return !this.attackDetector.isInCheck(this.position.state().side());
     }
 }

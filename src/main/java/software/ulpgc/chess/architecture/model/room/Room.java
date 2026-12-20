@@ -1,17 +1,49 @@
 package software.ulpgc.chess.architecture.model.room;
 
-import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.game.Game;
 
-import java.util.Map;
+import static software.ulpgc.chess.architecture.model.room.RoomStatus.*;
 
-public record Room(RoomCode code, Map<Side, PlayerId> players, Game game) {
-    Room join(PlayerId player) {
-        return null;
+public record Room(
+        String code,
+        RoomStatus status,
+        Player whitePlayer,
+        Player blackPlayer,
+        Game game
+)
+{
+    public static Room initial(Player player) {
+        return new Room(
+                CodeGenerator.generate(),
+                WAITING,
+                player,
+                null,
+                null
+        );
     }
 
-    Room play(PlayerId player, Square from, Square to) {
-        return null;
+    public Room join(Player player) {
+        if (this.status != WAITING) throw new IllegalStateException("La sala no está disponible para unirse.");
+        return new Room(
+                this.code,
+                PLAYING,
+                this.whitePlayer,
+                player,
+                Game.initial()
+        );
+    }
+
+    public Room play(Square from, Square to) {
+        Game nextGame = game.play(from, to);
+        RoomStatus nextStatus = nextGame.isFinished() ? FINISHED : PLAYING;
+
+        return new Room(
+                this.code,
+                nextStatus,
+                this.whitePlayer,
+                this.blackPlayer,
+                nextGame
+        );
     }
 }

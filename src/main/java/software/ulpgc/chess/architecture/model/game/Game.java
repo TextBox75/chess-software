@@ -14,7 +14,8 @@ import static software.ulpgc.chess.architecture.model.game.GameStatus.*;
 public record Game(
         Position position,
         GameStatus status,
-        List<Move> moveHistory
+        List<Move> moveHistory,
+        MoveValidator validator
 ) {
 
     private static final List<GameStatusSolver> SOLVERS = List.of(
@@ -27,28 +28,30 @@ public record Game(
         return new Game(
                 Position.initial(),
                 GameStatus.PLAYING,
-                new ArrayList<>()
+                new ArrayList<>(),
+                new MoveValidator(Position.initial())
         );
     }
 
     public Game play(Square from, Square to) {
         Move move = new Move(from, to);
 
-        if (!new MoveValidator(this.position).isLegal(move)) return this;
+        if (this.validator.isLegal(move)) return this;
 
         Position nextPosition = this.position.next(move);
 
         return new Game(
                 nextPosition,
                 checkGameStatus(nextPosition),
-                Stream.concat(this.moveHistory.stream(), Stream.of(move)).toList()
+                Stream.concat(this.moveHistory.stream(), Stream.of(move)).toList(),
+                new MoveValidator(nextPosition)
         );
     }
 
     private GameStatus checkGameStatus(Position position) {
 
         GameStatusContext context = new GameStatusContext(
-                new AttackDetector().isInCheck(this.position, this.position.state().side()),
+                new AttackDetector(this.position).isInCheck(this.position.state().side()),
                 new MoveChecker(position).hasAnyLegalMove()
         );
 
@@ -57,5 +60,9 @@ public record Game(
                 .flatMap(Optional::stream)
                 .findFirst()
                 .orElse(PLAYING);
+    }
+
+    public boolean isFinished() {
+        return this.status == CHECKMATE || this.status == STALEMATE;
     }
 }
