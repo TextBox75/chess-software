@@ -2,12 +2,14 @@ package software.ulpgc.chess.infrastructure;
 
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
-import software.ulpgc.chess.architecture.usecase.CreateRoomUseCase;
+import software.ulpgc.chess.architecture.usecase.CreateRoomRoomUseCase;
 import software.ulpgc.chess.architecture.ports.RoomStore;
-import software.ulpgc.chess.architecture.usecase.GetRoomUseCase;
+import software.ulpgc.chess.architecture.usecase.JoinRoomRoomUseCase;
 import software.ulpgc.chess.infrastructure.adapters.InMemoryRoomStore;
 
 public class Main {
+
+    // TODO: HTTP
 
     // TODO: promociones (implementar bien, necesitamos interfaz)
     // TODO: reloj (se necesita un tick-update)
@@ -16,14 +18,14 @@ public class Main {
         Player white = new Player(0);
 
         RoomStore store = new InMemoryRoomStore();
-        CreateRoomUseCase create = new CreateRoomUseCase(store);
+        CreateRoomRoomUseCase create = new CreateRoomRoomUseCase(store, white);
 
-        Room room = create.execute(white);
-        create.execute(white);
-        create.execute(white);
+        Room room = create.execute();
+        create.execute();
+        create.execute();
 
-        GetRoomUseCase get = new GetRoomUseCase(store);
-        System.out.println(get.available());
+        JoinRoomRoomUseCase join = new JoinRoomRoomUseCase(store, room.code(), white);
+        join.execute();
     }
 
     //Javalin.create(Main::init).start(8080);

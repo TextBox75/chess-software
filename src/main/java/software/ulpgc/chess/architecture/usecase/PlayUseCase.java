@@ -6,20 +6,11 @@ import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.architecture.ports.RoomStore;
 
-public class PlayUseCase {
+public record PlayUseCase(RoomStore store, Room room, Player player, Square from, Square to) implements RoomUseCase {
 
-    private final RoomStore store;
-
-    public PlayUseCase(RoomStore store) {
-        this.store = store;
-    }
-
-    public Room execute(String code, Player player, Square from, Square to) {
-        Room room = store.findByCode(code)
-                .orElseThrow(() -> new IllegalArgumentException("No existe la sala: " + code));
-
+    @Override
+    public Room execute() {
         validateTurn(room, player);
-
         Room updated = room.play(from, to);
         store.save(updated);
         return updated;
