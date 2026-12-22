@@ -10,4 +10,5 @@ public interface RoomStore {
     void save(Room room);
     Optional<Room> findByCode(String code);
     List<Room> findByStatus(RoomStatus status);
+    List<Room> findAll();
 }

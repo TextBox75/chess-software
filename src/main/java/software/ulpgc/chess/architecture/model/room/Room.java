@@ -6,6 +6,7 @@ import software.ulpgc.chess.architecture.model.game.Game;
 import static software.ulpgc.chess.architecture.model.room.RoomStatus.*;
 
 public record Room(
+        String name,
         String code,
         RoomStatus status,
         Player whitePlayer,
@@ -13,8 +14,9 @@ public record Room(
         Game game
 )
 {
-    public static Room initial(Player player) {
+    public static Room initial(String name, Player player) {
         return new Room(
+                name,
                 CodeGenerator.generate(),
                 WAITING,
                 player,
@@ -26,6 +28,7 @@ public record Room(
     public Room join(Player player) {
         if (this.status != WAITING) throw new IllegalStateException("La sala no está disponible para unirse.");
         return new Room(
+                this.name,
                 this.code,
                 PLAYING,
                 this.whitePlayer,
@@ -39,6 +42,7 @@ public record Room(
         RoomStatus nextStatus = nextGame.isFinished() ? FINISHED : PLAYING;
 
         return new Room(
+                this.name,
                 this.code,
                 nextStatus,
                 this.whitePlayer,

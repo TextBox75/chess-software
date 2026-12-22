@@ -28,4 +28,9 @@ public class InMemoryRoomStore implements RoomStore {
                 .filter(room -> room.status() == status)
                 .toList();
     }
+
+    @Override
+    public List<Room> findAll() {
+        return rooms.values().stream().toList();
+    }
 }
