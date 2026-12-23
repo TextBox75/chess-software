@@ -4,15 +4,30 @@ import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
+import software.ulpgc.chess.architecture.ports.PlayerStore;
 import software.ulpgc.chess.architecture.ports.RoomStore;
 
-public record PlayUseCase(RoomStore store, Room room, Player player, Square from, Square to) implements RoomUseCase {
+import java.util.Optional;
+
+public record PlayUseCase(RoomStore rStore, PlayerStore pStore, String id, String code, Square from, Square to) implements RoomUseCase {
 
     @Override
     public Room execute() {
-        validateTurn(room, player);
-        Room updated = room.play(from, to);
-        store.save(updated);
+        Optional<Player> player = pStore.fetch(Integer.parseInt(id));
+
+        if (player.isEmpty()) {
+            throw new IllegalStateException("Player " + id + " not found");
+        }
+
+        Optional<Room> room = rStore.findByCode(code);
+
+        if (room.isEmpty()) {
+            throw new IllegalStateException("Room " + code + " not found");
+        }
+
+        validateTurn(room.get(), player.get());
+        Room updated = room.get().play(from, to);
+        rStore.save(updated);
         return updated;
     }
 

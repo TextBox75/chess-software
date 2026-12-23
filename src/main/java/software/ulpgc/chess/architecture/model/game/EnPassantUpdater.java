@@ -10,7 +10,7 @@ public class EnPassantUpdater implements StateUpdater {
     public State update(State current, Position position, Move move) {
         Piece movedPiece = position.board().pieceAt(move.from()).orElseThrow();
         Optional<Square> nextTarget = Optional.empty();
-        if (move.isVertical() || move.rankDifference() == 2 || movedPiece.isPawn()) nextTarget = calculateTarget(move);
+        if (movedPiece.isPawn() && move.isVertical() && move.rankDifference() == 2) nextTarget = calculateTarget(move);
         return new State(current.side(), current.castlingRights(), nextTarget);
     }
 

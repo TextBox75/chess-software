@@ -13,7 +13,7 @@ public class CastlingRightUpdater implements StateUpdater {
     @Override
     public State update(State current, Position position, Move move) {
         Set<CastlingRight> revoked = revokedBy(move, position.board().pieceAt(move.from()));
-        return current.next(revoked, current.enPassantTarget());
+        return current.withoutCastlingRights(revoked);
     }
 
     public static Set<CastlingRight> revokedBy(Move move, Optional<Piece> moved) {

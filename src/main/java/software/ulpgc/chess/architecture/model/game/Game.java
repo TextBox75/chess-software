@@ -36,7 +36,7 @@ public record Game(
     public Game play(Square from, Square to) {
         Move move = new Move(from, to);
 
-        if (this.validator.isLegal(move)) return this;
+        if (!this.validator.isLegal(move)) return this;
 
         Position nextPosition = this.position.next(move);
 
@@ -51,7 +51,7 @@ public record Game(
     private GameStatus checkGameStatus(Position position) {
 
         GameStatusContext context = new GameStatusContext(
-                new AttackDetector(this.position).isInCheck(this.position.state().side()),
+                new AttackDetector(position).isInCheck(position.state().side()),
                 new MoveChecker(position).hasAnyLegalMove()
         );
 

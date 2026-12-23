@@ -13,10 +13,14 @@ public record State(Side side, Set<CastlingRight> castlingRights, Optional<Squar
         return new State(Side.WHITE, CastlingRight.all(), Optional.empty());
     }
 
-    public State next(Set<CastlingRight> revokedRights, Optional<Square> square) {
+    public State withoutCastlingRights(Set<CastlingRight> revokedRights) {
         Set<CastlingRight> updatedRights = this.castlingRights.stream()
                 .filter(right -> !revokedRights.contains(right))
                 .collect(Collectors.toUnmodifiableSet());
-        return new State(this.side.opposite(), updatedRights, square);
+        return new State(this.side, updatedRights, this.enPassantTarget);
+    }
+
+    public State next(Set<CastlingRight> nextCastlingRights, Optional<Square> nextEnPassantTarget) {
+        return new State(this.side.opposite(), nextCastlingRights, nextEnPassantTarget);
     }
 }

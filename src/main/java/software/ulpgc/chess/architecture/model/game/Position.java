@@ -41,7 +41,7 @@ public record Position(Board board, State state) {
                         (currentState, updater) -> updater.update(currentState, this, move),
                         (s1, s2) -> s2
                 );
-        return updated.next(updated.castlingRights(), updated.enPassantTarget());
+        return this.state().next(updated.castlingRights(), updated.enPassantTarget());
     }
 
     public boolean canCastleKingSide() {

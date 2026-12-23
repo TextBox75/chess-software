@@ -24,7 +24,8 @@ public class AttackDetector {
     public boolean isSquareAttacked(Position position, Square square) {
         Rule pieceRules = new PieceMovementRule(position);
         return position.board().pieces().entrySet().stream()
-                .filter(e -> e.getValue().side() == position.state().side())
+                .filter(e -> e.getValue().side() != position.state().side())
                 .anyMatch(e -> pieceRules.isLegal(new Move(e.getKey(), square)));
     }
+
 }

@@ -41,6 +41,9 @@ public record Room(
         Game nextGame = game.play(from, to);
         RoomStatus nextStatus = nextGame.isFinished() ? FINISHED : PLAYING;
 
+        //System.out.println("hey what the fuck");
+        //System.out.println(nextGame.position().state().side());
+
         return new Room(
                 this.name,
                 this.code,
@@ -49,5 +52,6 @@ public record Room(
                 this.blackPlayer,
                 nextGame
         );
+
     }
 }

@@ -1,0 +1,29 @@
+package software.ulpgc.chess.infrastructure.adapters;
+
+import software.ulpgc.chess.architecture.model.room.Player;
+import software.ulpgc.chess.architecture.ports.PlayerStore;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+public class InMemoryPlayerStore implements PlayerStore {
+
+    private final Map<Integer, Player> players = new HashMap<>();
+
+    @Override
+    public void save(Player player) {
+        players.put(player.id(), player);
+    }
+
+    @Override
+    public Optional<Player> fetch(int id) {
+        return Optional.ofNullable(players.get(id));
+    }
+
+    @Override
+    public List<Player> fetchAll() {
+        return players.values().stream().toList();
+    }
+}

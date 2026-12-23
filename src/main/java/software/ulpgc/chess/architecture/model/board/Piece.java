@@ -47,7 +47,7 @@ public enum Piece {
 
     public boolean isRook() { return this.name().endsWith("Rook"); }
 
-    public boolean isBishop() {  return this.name().endsWith("Rook"); }
+    public boolean isBishop() {  return this.name().endsWith("Bishop"); }
 
     public boolean isQueen() {  return this.name().endsWith("Queen"); }
 

@@ -15,7 +15,9 @@ public class CastlingSolver implements MoveSolver {
         }
 
         Move rookMove = rookMoveFor(move);
-        Board nextBoard = position.board().next(rookMove.from(), rookMove.to());
+        Board nextBoard = position.board()
+                .next(move.from(), move.to())
+                .next(rookMove.from(), rookMove.to());
         return Optional.of(nextBoard);
     }
 

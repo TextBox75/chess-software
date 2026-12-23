@@ -3,17 +3,23 @@ package software.ulpgc.chess.architecture;
 import com.google.gson.Gson;
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
+import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.game.GameSerializer;
 import software.ulpgc.chess.architecture.model.room.*;
+import software.ulpgc.chess.architecture.model.room.request.CreatePlayerRequest;
+import software.ulpgc.chess.architecture.model.room.request.CreateRoomRequest;
+import software.ulpgc.chess.architecture.model.room.request.JoinRoomRequest;
+import software.ulpgc.chess.architecture.model.room.request.PlayRequest;
+import software.ulpgc.chess.architecture.ports.PlayerStore;
 import software.ulpgc.chess.architecture.ports.RoomStore;
-import software.ulpgc.chess.architecture.usecase.CreateRoomRoomUseCase;
-import software.ulpgc.chess.architecture.usecase.JoinRoomRoomUseCase;
-import software.ulpgc.chess.architecture.usecase.RoomUseCase;
+import software.ulpgc.chess.architecture.usecase.CreatePlayerUseCase;
+import software.ulpgc.chess.architecture.usecase.CreateRoomUseCase;
+import software.ulpgc.chess.architecture.usecase.JoinRoomUseCase;
+import software.ulpgc.chess.architecture.usecase.PlayUseCase;
+import software.ulpgc.chess.infrastructure.adapters.InMemoryPlayerStore;
 import software.ulpgc.chess.infrastructure.adapters.InMemoryRoomStore;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.function.Function;
 
 public class Main {
 
@@ -22,37 +28,75 @@ public class Main {
     // TODO: promociones (implementar bien, necesitamos interfaz)
     // TODO: reloj (se necesita un tick-update)
 
-    private static RoomStore store = null;
+    private static RoomStore rStore;
+    private static PlayerStore pStore;
+    private static Gson gson;
 
     public static void main() {
-        store = new InMemoryRoomStore();
-
-        Player ply = new Player("pepito", 0);
-        RoomUseCase create = new CreateRoomRoomUseCase(store, "sala test", ply);
-        create.execute();
-
-        RoomUseCase join = new JoinRoomRoomUseCase(store, store.findByStatus(RoomStatus.WAITING).getFirst().code(), ply);
-        join.execute();
-
+        rStore = new InMemoryRoomStore();
+        pStore = new InMemoryPlayerStore();
+        gson = new Gson().newBuilder().setPrettyPrinting().create();
         Javalin.create(Main::WebInit).start(7070);
     }
 
     public static void WebInit(JavalinConfig config) {
+        RoomSerializer rSerializer = new RoomSerializer();
+        GameSerializer gSerializer = new GameSerializer();
 
-        // Convertir objetos a DTOs
-        RoomSerializer serializer = new RoomSerializer(new GameSerializer());
+        // TODO: hacer use cases pa todo
 
-        // poner como respuesta GET /rooms un json de los DTOs
+        config.routes.post("/rooms", ctx -> {
+            CreateRoomRequest body = gson.fromJson(ctx.body(), CreateRoomRequest.class);
+            new CreateRoomUseCase(rStore, pStore, body.name(), body.id()).execute();
+        });
+
+        config.routes.post("/rooms/{code}/join", ctx -> {
+            JoinRoomRequest body = gson.fromJson(ctx.body(), JoinRoomRequest.class);
+            String code = ctx.pathParam("code");
+            rStore.findByCode(code).ifPresentOrElse(
+                    r -> new JoinRoomUseCase(rStore, pStore, code, body.id()).execute(),
+                    () -> {}
+            );
+        });
+
+        config.routes.post("/players", ctx -> {
+            CreatePlayerRequest body = gson.fromJson(ctx.body(), CreatePlayerRequest.class);
+            new CreatePlayerUseCase(pStore, body.name()).execute();
+        });
+
+        config.routes.post("/rooms/{code}/play", ctx -> {
+            PlayRequest body = gson.fromJson(ctx.body(), PlayRequest.class);
+            String code = ctx.pathParam("code");
+            rStore.findByCode(code).ifPresentOrElse(
+                    r -> new PlayUseCase(
+                            rStore,
+                            pStore,
+                            body.id(),
+                            code,
+                            Square.of(body.from()),
+                            Square.of(body.to()))
+                            .execute(),
+                    () -> {
+                        System.out.println("room not found");
+                    }
+            );
+        });
+
         config.routes.get("/rooms", ctx -> {
-            List<RoomDto> responses = serializer.toDtoAll(store.findAll());
+            List<RoomDto> responses = rSerializer.toDtoAll(rStore.findAll());
             ctx.result(new Gson().newBuilder().setPrettyPrinting().create().toJson(responses));
         });
 
-        // creamos una habitación en cuanto nos llega una petición para crear una
-        config.routes.post("/rooms", ctx -> {
-            CreateRoomRequest body = new Gson().fromJson(ctx.body(), CreateRoomRequest.class);
-            new CreateRoomRoomUseCase(store, body.name(), new Player(body.name(), Integer.parseInt(body.id()))).execute();
-            ctx.status(201);
+        config.routes.get("/rooms/{code}", ctx -> {
+            String code = ctx.pathParam("code");
+            rStore.findByCode(code).ifPresentOrElse(
+                    r -> ctx.result(gson.toJson(gSerializer.toDto(r.game()))),
+                    () -> {}
+            );
+        });
+
+        config.routes.get("/players", ctx -> {
+            ctx.result(new Gson().newBuilder().setPrettyPrinting().create().toJson(pStore.fetchAll()));
         });
     }
 }
