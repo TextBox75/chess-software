@@ -13,14 +13,19 @@ import java.util.stream.Stream;
 public class GameEngine {
     private final Game game;
 
-    private static final List<GameStatusSolver> STATUS_SOLVERS = List.of(
-            new CheckStatusSolver(),
-            new CheckmateStatusSolver(),
-            new StalemateStatusSolver()
-    );
+    private final List<GameStatusSolver> solvers;
 
     public GameEngine(Game game) {
         this.game = game;
+        this.solvers = createSolversFor();
+    }
+
+    private List<GameStatusSolver> createSolversFor() {
+        return List.of(
+                new CheckStatusSolver(),
+                new CheckmateStatusSolver(),
+                new StalemateStatusSolver()
+        );
     }
 
     public Game play(Square from, Square to) {
@@ -43,7 +48,7 @@ public class GameEngine {
                 new MoveChecker(position).hasAnyLegalMove()
         );
 
-        return STATUS_SOLVERS.stream()
+        return solvers.stream()
                 .map(solver -> solver.solve(context))
                 .flatMap(Optional::stream)
                 .findFirst()

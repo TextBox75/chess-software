@@ -2,14 +2,14 @@ package software.ulpgc.chess.infrastructure.adapters;
 
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.architecture.model.room.RoomStatus;
-import software.ulpgc.chess.architecture.ports.RoomStore;
+import software.ulpgc.chess.architecture.ports.Store;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-public class InMemoryRoomStore implements RoomStore {
+public class InMemoryRoomStore implements Store<Room, String> {
     private final Map<String, Room> rooms = new HashMap<>();
 
     @Override
@@ -18,19 +18,12 @@ public class InMemoryRoomStore implements RoomStore {
     }
 
     @Override
-    public Optional<Room> findByCode(String code) {
-        return Optional.ofNullable(rooms.get(code));
+    public Optional<Room> fetch(String id) {
+        return Optional.ofNullable(rooms.get(id));
     }
 
     @Override
-    public List<Room> findByStatus(RoomStatus status) {
-        return rooms.values().stream()
-                .filter(room -> room.status() == status)
-                .toList();
-    }
-
-    @Override
-    public List<Room> findAll() {
+    public List<Room> fetchAll() {
         return rooms.values().stream().toList();
     }
 }

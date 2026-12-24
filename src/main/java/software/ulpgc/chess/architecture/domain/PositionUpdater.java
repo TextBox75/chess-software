@@ -18,20 +18,28 @@ import java.util.Optional;
 public class PositionUpdater {
 
     private final Position position;
-
-    private static final List<MoveSolver> SOLVERS = List.of(
-            new CastlingSolver(),
-            new EnPassantSolver(),
-            new NormalMoveSolver()
-    );
-
-    private static final List<StateUpdater> UPDATERS = List.of(
-            new CastlingRightUpdater(),
-            new EnPassantUpdater()
-    );
+    private final List<MoveSolver> solvers;
+    private final List<StateUpdater> updaters;
 
     public PositionUpdater(Position position) {
         this.position = position;
+        this.solvers = createSolversFor();
+        this.updaters = createUpdatersFor();
+    }
+
+    private List<MoveSolver> createSolversFor() {
+        return List.of(
+                new CastlingSolver(),
+                new EnPassantSolver(),
+                new NormalMoveSolver()
+        );
+    }
+
+    private List<StateUpdater> createUpdatersFor() {
+        return List.of(
+                new CastlingRightUpdater(),
+                new EnPassantUpdater()
+        );
     }
 
     public Position next(Move move) {
@@ -39,7 +47,7 @@ public class PositionUpdater {
     }
 
     private Board nextBoard(Move move) {
-        return SOLVERS.stream()
+        return solvers.stream()
                 .map(e -> e.solve(this.position, move))
                 .flatMap(Optional::stream)
                 .findFirst()
@@ -47,7 +55,7 @@ public class PositionUpdater {
     }
 
     private State nextState(Move move) {
-        State updated = UPDATERS.stream()
+        State updated = updaters.stream()
                 .reduce(
                         this.position.state(),
                         (currentState, updater) -> updater.update(currentState, this.position, move),

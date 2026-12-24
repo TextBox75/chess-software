@@ -4,12 +4,10 @@ import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
-import software.ulpgc.chess.architecture.ports.PlayerStore;
-import software.ulpgc.chess.architecture.ports.RoomStore;
 
 import java.util.Optional;
 
-public record PlayUseCase(RoomStore rStore, PlayerStore pStore, String id, String code, Square from, Square to) implements RoomUseCase {
+public record PlayUseCase(RoomStore rStore, PlayerStore pStore, String id, String code, Square from, Square to) implements UseCase<Room> {
 
     @Override
     public Room execute() {

@@ -1,5 +1,7 @@
-package software.ulpgc.chess.architecture.model.room;
+package software.ulpgc.chess.infrastructure.adapters;
 
+import software.ulpgc.chess.architecture.model.room.Room;
+import software.ulpgc.chess.architecture.model.room.RoomDto;
 import software.ulpgc.chess.architecture.ports.Serializer;
 
 import java.util.List;
