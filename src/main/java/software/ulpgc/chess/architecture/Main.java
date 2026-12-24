@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import software.ulpgc.chess.architecture.model.board.Square;
-import software.ulpgc.chess.architecture.model.game.GameSerializer;
+import software.ulpgc.chess.infrastructure.adapters.GameSerializer;
 import software.ulpgc.chess.architecture.model.room.*;
 import software.ulpgc.chess.architecture.model.room.request.CreatePlayerRequest;
 import software.ulpgc.chess.architecture.model.room.request.CreateRoomRequest;
@@ -23,7 +23,9 @@ import java.util.List;
 
 public class Main {
 
-    // TODO: HTTP
+    // TODO: EnPassant check
+    // TODO: game depende de dominio
+    // TODO: valid move rule ya no existe
 
     // TODO: promociones (implementar bien, necesitamos interfaz)
     // TODO: reloj (se necesita un tick-update)

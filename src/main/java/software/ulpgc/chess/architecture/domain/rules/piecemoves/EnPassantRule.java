@@ -1,6 +1,6 @@
 package software.ulpgc.chess.architecture.domain.rules.piecemoves;
 
-import software.ulpgc.chess.architecture.domain.Rule;
+import software.ulpgc.chess.architecture.domain.rules.Rule;
 import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.board.Square;

@@ -4,12 +4,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import software.ulpgc.chess.architecture.domain.GameEngine;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.game.CastlingRight;
 import software.ulpgc.chess.architecture.model.game.Game;
 import software.ulpgc.chess.architecture.model.game.GameStatus;
-import software.ulpgc.chess.architecture.model.game.Move;
 
 import java.util.Optional;
 
@@ -18,10 +18,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class GameMovementTest {
 
     private Game game;
+    private GameEngine engine;
 
     @BeforeEach
     void setUp() {
         game = Game.initial();
+        engine = new GameEngine(game);
     }
 
     /**
@@ -32,7 +34,7 @@ class GameMovementTest {
         for (int i = 0; i < squares.length; i += 2) {
             Square from = Square.of(squares[i]);
             Square to = Square.of(squares[i + 1]);
-            Game next = current.play(from, to);
+            Game next = new GameEngine(current).play(from, to);
             assertNotSame(current, next,
                     "El movimiento legal " + squares[i] + " -> " + squares[i + 1] + " no debería devolver 'this'");
             current = next;
@@ -41,11 +43,11 @@ class GameMovementTest {
     }
 
     private void assertIllegal(Game current, String from, String to) {
-        Game result = current.play(Square.of(from), Square.of(to));
+        Game result = new GameEngine(current).play(Square.of(from), Square.of(to));
         assertSame(current, result, "El movimiento " + from + " -> " + to + " debería ser ilegal y devolver 'this'");
         assertEquals(current.position().state().side(), result.position().state().side(),
                 "El turno no debe cambiar tras un movimiento ilegal");
-        assertEquals(current.moveHistory().size(), result.moveHistory().size(),
+        assertEquals(current.moves().size(), result.moves().size(),
                 "El historial no debe crecer tras un movimiento ilegal");
     }
 
@@ -58,7 +60,7 @@ class GameMovementTest {
         void initialGameState() {
             assertEquals(Side.WHITE, game.position().state().side());
             assertEquals(GameStatus.PLAYING, game.status());
-            assertTrue(game.moveHistory().isEmpty());
+            assertTrue(game.moves().isEmpty());
             assertTrue(game.position().state().enPassantTarget().isEmpty());
             assertEquals(CastlingRight.all(), game.position().state().castlingRights());
         }
@@ -66,16 +68,16 @@ class GameMovementTest {
         @Test
         @DisplayName("Inmutabilidad: jugar un movimiento legal no altera el objeto Game original")
         void gameIsImmutableAfterMove() {
-            Game next = game.play(Square.of("a2"), Square.of("a3"));
+            Game next = engine.play(Square.of("a2"), Square.of("a3"));
 
             assertNotSame(game, next);
             assertEquals(Side.WHITE, game.position().state().side());
-            assertTrue(game.moveHistory().isEmpty());
+            assertTrue(game.moves().isEmpty());
             assertTrue(game.position().board().pieceAt(Square.of("a2")).isPresent());
             assertTrue(game.position().board().pieceAt(Square.of("a3")).isEmpty());
 
             assertEquals(Side.BLACK, next.position().state().side());
-            assertEquals(1, next.moveHistory().size());
+            assertEquals(1, next.moves().size());
             assertTrue(next.position().board().pieceAt(Square.of("a2")).isEmpty());
             assertTrue(next.position().board().pieceAt(Square.of("a3")).isPresent());
         }
@@ -124,7 +126,7 @@ class GameMovementTest {
             assertEquals(Side.BLACK, g.position().state().side());
             g = playSequence(g, "b8", "c6");
             assertEquals(Side.WHITE, g.position().state().side());
-            assertEquals(4, g.moveHistory().size());
+            assertEquals(4, g.moves().size());
         }
     }
 

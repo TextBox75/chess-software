@@ -1,7 +1,10 @@
-package software.ulpgc.chess.architecture.model.game;
+package software.ulpgc.chess.architecture.domain.updaters;
 
 import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Square;
+import software.ulpgc.chess.architecture.model.game.Move;
+import software.ulpgc.chess.architecture.model.game.Position;
+import software.ulpgc.chess.architecture.model.game.State;
 
 import java.util.Optional;
 

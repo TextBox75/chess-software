@@ -1,5 +1,6 @@
 package software.ulpgc.chess.architecture.model.room;
 
+import software.ulpgc.chess.architecture.domain.GameEngine;
 import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.game.Game;
 
@@ -38,11 +39,8 @@ public record Room(
     }
 
     public Room play(Square from, Square to) {
-        Game nextGame = game.play(from, to);
+        Game nextGame = new GameEngine(game).play(from, to);
         RoomStatus nextStatus = nextGame.isFinished() ? FINISHED : PLAYING;
-
-        //System.out.println("hey what the fuck");
-        //System.out.println(nextGame.position().state().side());
 
         return new Room(
                 this.name,

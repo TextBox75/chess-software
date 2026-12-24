@@ -1,8 +1,9 @@
-package software.ulpgc.chess.architecture.model.game;
+package software.ulpgc.chess.architecture.domain;
 
-import software.ulpgc.chess.architecture.domain.MoveValidator;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.board.Square;
+import software.ulpgc.chess.architecture.model.game.Move;
+import software.ulpgc.chess.architecture.model.game.Position;
 
 import java.util.List;
 import java.util.Map;

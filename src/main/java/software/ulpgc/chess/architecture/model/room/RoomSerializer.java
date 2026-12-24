@@ -1,6 +1,6 @@
 package software.ulpgc.chess.architecture.model.room;
 
-import software.ulpgc.chess.architecture.model.Serializer;
+import software.ulpgc.chess.architecture.ports.Serializer;
 
 import java.util.List;
 

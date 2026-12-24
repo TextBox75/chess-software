@@ -1,7 +1,6 @@
 package software.ulpgc.chess.architecture.domain.rules;
 
 import software.ulpgc.chess.architecture.domain.AttackDetector;
-import software.ulpgc.chess.architecture.domain.Rule;
 import software.ulpgc.chess.architecture.model.game.Move;
 import software.ulpgc.chess.architecture.model.game.Position;
 
