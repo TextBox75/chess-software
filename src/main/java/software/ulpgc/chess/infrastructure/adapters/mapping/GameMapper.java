@@ -1,12 +1,11 @@
-package software.ulpgc.chess.infrastructure.adapters;
+package software.ulpgc.chess.infrastructure.adapters.mapping;
 
 import software.ulpgc.chess.architecture.model.game.Game;
-import software.ulpgc.chess.architecture.model.game.GameDto;
-import software.ulpgc.chess.architecture.ports.Serializer;
+import software.ulpgc.chess.architecture.ports.Mapper;
 
 import java.util.List;
 
-public class GameSerializer implements Serializer<Game, GameDto> {
+public class GameMapper implements Mapper<Game, GameDto> {
     @Override
     public GameDto toDto(Game value) {
         return new GameDto(

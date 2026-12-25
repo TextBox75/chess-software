@@ -1,4 +1,6 @@
-package software.ulpgc.chess.architecture.model.game;
+package software.ulpgc.chess.infrastructure.adapters.mapping;
+
+import software.ulpgc.chess.architecture.model.game.Move;
 
 import java.util.List;
 

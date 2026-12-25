@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.model.room.request;
+package software.ulpgc.chess.infrastructure.adapters.api.request;
 
 public record PlayRequest(
         String id,

@@ -1,31 +1,40 @@
 package software.ulpgc.chess.architecture.usecase;
 
+import software.ulpgc.chess.architecture.domain.RoomEngine;
 import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
+import software.ulpgc.chess.architecture.ports.Store;
 
 import java.util.Optional;
 
-public record PlayUseCase(RoomStore rStore, PlayerStore pStore, String id, String code, Square from, Square to) implements UseCase<Room> {
+public record PlayUseCase(
+        Store<Room, String> roomStore,
+        Store<Player, Integer> playerStore,
+        int id,
+        String code,
+        Square from,
+        Square to)
+        implements UseCase<Room> {
 
     @Override
     public Room execute() {
-        Optional<Player> player = pStore.fetch(Integer.parseInt(id));
+        Optional<Player> player = playerStore.fetch(id);
 
         if (player.isEmpty()) {
             throw new IllegalStateException("Player " + id + " not found");
         }
 
-        Optional<Room> room = rStore.findByCode(code);
+        Optional<Room> room = roomStore.fetch(code);
 
         if (room.isEmpty()) {
             throw new IllegalStateException("Room " + code + " not found");
         }
 
         validateTurn(room.get(), player.get());
-        Room updated = room.get().play(from, to);
-        rStore.save(updated);
+        Room updated = new RoomEngine(room.get()).play(from, to);
+        roomStore.save(updated);
         return updated;
     }
 

@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.model.room;
+package software.ulpgc.chess.infrastructure.adapters.mapping;
 
 public record RoomDto(
         String name,

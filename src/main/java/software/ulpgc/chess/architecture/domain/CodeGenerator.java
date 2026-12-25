@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.model.room;
+package software.ulpgc.chess.architecture.domain;
 
 import java.util.Random;
 import java.util.stream.Collectors;

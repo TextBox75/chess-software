@@ -1,7 +1,6 @@
-package software.ulpgc.chess.infrastructure.adapters;
+package software.ulpgc.chess.infrastructure.adapters.storage;
 
 import software.ulpgc.chess.architecture.model.room.Room;
-import software.ulpgc.chess.architecture.model.room.RoomStatus;
 import software.ulpgc.chess.architecture.ports.Store;
 
 import java.util.HashMap;

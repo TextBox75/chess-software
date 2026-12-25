@@ -1,4 +1,4 @@
-package software.ulpgc.chess.infrastructure.adapters;
+package software.ulpgc.chess.infrastructure.adapters.storage;
 
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.ports.Store;

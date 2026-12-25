@@ -1,12 +1,11 @@
-package software.ulpgc.chess.infrastructure.adapters;
+package software.ulpgc.chess.infrastructure.adapters.mapping;
 
 import software.ulpgc.chess.architecture.model.room.Room;
-import software.ulpgc.chess.architecture.model.room.RoomDto;
-import software.ulpgc.chess.architecture.ports.Serializer;
+import software.ulpgc.chess.architecture.ports.Mapper;
 
 import java.util.List;
 
-public class RoomSerializer implements Serializer<Room, RoomDto> {
+public class RoomMapper implements Mapper<Room, RoomDto> {
     public RoomDto toDto(Room room) {
         return new RoomDto(
                 room.name(),

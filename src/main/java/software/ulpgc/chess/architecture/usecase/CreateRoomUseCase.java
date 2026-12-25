@@ -6,7 +6,7 @@ import software.ulpgc.chess.architecture.ports.Store;
 
 import java.util.Optional;
 
-public record CreateRoomUseCase(Store roomStore, Store playerStore, String name, int id) implements UseCase<Room> {
+public record CreateRoomUseCase(Store<Room, String> roomStore, Store<Player, Integer> playerStore, String name, int id) implements UseCase<Room> {
     @Override
     public Room execute() {
 
