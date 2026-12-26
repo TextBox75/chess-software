@@ -6,6 +6,6 @@ import software.ulpgc.chess.architecture.ports.Serializer;
 public class JsonSerializer implements Serializer {
     @Override
     public String serialize(Object obj) {
-        return new Gson().toJson(obj);
+        return new Gson().newBuilder().setPrettyPrinting().create().toJson(obj);
     }
 }
