@@ -6,6 +6,10 @@ import software.ulpgc.chess.architecture.ports.Deserializer;
 public class JsonDeserializer implements Deserializer {
     @Override
     public <T> T deserialize(String serializedObject, Class<T> type) {
-        return new Gson().fromJson(serializedObject, type);
+        return new Gson().newBuilder()
+                .registerTypeAdapterFactory(new OptionalTypeAdapterFactory())
+                .enableComplexMapKeySerialization()
+                .create()
+                .fromJson(serializedObject, type);
     }
 }

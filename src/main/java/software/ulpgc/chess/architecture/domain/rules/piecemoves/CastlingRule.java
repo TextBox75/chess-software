@@ -47,7 +47,7 @@ public class CastlingRule implements Rule {
 
     private boolean passesThroughAttackedSquare(Move move) {
         Square crossedSquare = crossedSquareFor(move);
-        return this.attackDetector.isSquareAttacked(position, crossedSquare);
+        return this.attackDetector.isSquareAttacked(crossedSquare, position.state().side());
     }
 
     private boolean isKingSide(Move move) {

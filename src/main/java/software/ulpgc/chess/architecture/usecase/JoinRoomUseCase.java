@@ -19,6 +19,10 @@ public record JoinRoomUseCase(Store<Room, String> roomStore, Store<Player, Integ
 
         Room room = roomStore.fetch(code).orElseThrow(() -> new IllegalArgumentException("No existe la sala: " + code));
 
+        if (room.whitePlayer().id() == joiner.get().id()) {
+            throw new IllegalStateException("El jugador ya está en esta sala");
+        }
+
         Room updated = new RoomEngine(room).join(joiner.get());
         roomStore.save(updated);
         return updated;

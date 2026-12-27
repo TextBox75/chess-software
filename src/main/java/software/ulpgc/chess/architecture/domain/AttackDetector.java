@@ -18,15 +18,14 @@ public class AttackDetector {
     public boolean isInCheck(Side side) {
         Piece king = side == Side.WHITE ? Piece.WhiteKing : Piece.BlackKing;
         return position.board().find(king)
-                .map(s -> isSquareAttacked(position, s))
+                .map(s -> isSquareAttacked(s, side))
                 .orElse(false);
     }
 
-    public boolean isSquareAttacked(Position position, Square square) {
+    public boolean isSquareAttacked(Square square, Side defenderSide) {
         Rule pieceRules = new PieceMovementRule(position);
         return position.board().pieces().entrySet().stream()
-                .filter(e -> e.getValue().side() != position.state().side())
+                .filter(e -> e.getValue().side() != defenderSide)
                 .anyMatch(e -> pieceRules.isLegal(new Move(e.getKey(), square)));
     }
-
 }

@@ -18,7 +18,8 @@ public final class MoveValidator {
                 new DifferentSquareRule(),
                 new MovingPieceExistsRule(position),
                 new OpponentCaptureRule(position),
-                new PieceMovementRule(position)
+                new PieceMovementRule(position),
+                new KingSafetyRule(position, new PositionUpdater(position))
         );
     }
 

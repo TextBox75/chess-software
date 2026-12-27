@@ -5,13 +5,16 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import software.ulpgc.chess.architecture.domain.GameEngine;
+import software.ulpgc.chess.architecture.model.board.Board;
+import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.board.Square;
-import software.ulpgc.chess.architecture.model.game.CastlingRight;
-import software.ulpgc.chess.architecture.model.game.Game;
-import software.ulpgc.chess.architecture.model.game.GameStatus;
+import software.ulpgc.chess.architecture.model.game.*;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -222,6 +225,45 @@ class GameMovementTest {
             );
             assertTrue(g.position().state().enPassantTarget().isEmpty());
             assertIllegal(g, "e5", "d6");
+        }
+
+        @Test
+        @DisplayName("Captura al paso (En Passant) legal con peón negro elimina el peón blanco adyacente")
+        void blackEnPassantCaptureIsLegal() {
+            Game g = playSequence(game,
+                    "a2", "a3",
+                    "d7", "d5",
+                    "a3", "a4",
+                    "d5", "d4",
+                    "e2", "e4"
+            );
+            assertEquals(Optional.of(Square.of("e3")), g.position().state().enPassantTarget());
+
+            Game afterEnPassant = playSequence(g, "d4", "e3");
+            assertTrue(afterEnPassant.position().board().pieceAt(Square.of("d4")).isEmpty());
+            assertTrue(afterEnPassant.position().board().pieceAt(Square.of("e3")).isPresent());
+            assertEquals(Side.BLACK, afterEnPassant.position().board().pieceAt(Square.of("e3")).get().side());
+            assertTrue(afterEnPassant.position().board().pieceAt(Square.of("e4")).isEmpty(),
+                    "El peón blanco en e4 debe haber sido capturado al paso");
+            assertTrue(afterEnPassant.position().state().enPassantTarget().isEmpty());
+        }
+
+        @Test
+        @DisplayName("No se permite capturar al paso si descubre un jaque horizontal al propio rey")
+        void cannotEnPassantWhenPinnedHorizontally() {
+            Position pinnedPosition = new Position(
+                    new Board(Map.of(
+                            Square.of("a5"), Piece.WhiteKing,
+                            Square.of("e5"), Piece.WhitePawn,
+                            Square.of("d5"), Piece.BlackPawn,
+                            Square.of("h5"), Piece.BlackRook,
+                            Square.of("e8"), Piece.BlackKing
+                    )),
+                    new State(Side.WHITE, Set.of(), Optional.of(Square.of("d6")))
+            );
+            Game pinnedGame = new Game(pinnedPosition, GameStatus.PLAYING, List.of());
+
+            assertIllegal(pinnedGame, "e5", "d6");
         }
     }
 

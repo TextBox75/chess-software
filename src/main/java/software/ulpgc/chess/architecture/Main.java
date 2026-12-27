@@ -17,8 +17,11 @@ import java.util.List;
 
 public class Main {
 
-    // TODO: testing
     // TODO: moveSolver y statusSolver en model??
+    // TODO: los use case deberían tener todos sus parámetros en constructor?
+    // TODO: debería room guardar nulls?
+    // TODO: front-end
+    // TODO: los serializadores deberían recibir strings por argumento o constructor?
     // TODO: promociones
 
     public static void main() {
