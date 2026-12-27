@@ -8,6 +8,7 @@ import software.ulpgc.chess.architecture.ports.Store;
 import software.ulpgc.chess.infrastructure.adapters.persistance.actions.SaveRoomAction;
 import software.ulpgc.chess.infrastructure.adapters.persistance.queries.FetchAllRoomsQuery;
 import software.ulpgc.chess.infrastructure.adapters.persistance.queries.FetchRoomQuery;
+import software.ulpgc.chess.infrastructure.adapters.persistance.queries.RoomRowMapper;
 
 import java.sql.*;
 import java.util.List;
@@ -28,28 +29,16 @@ public class SqliteRoomStore implements Store<Room, String> {
 
     @Override
     public void save(Room room) {
-        try {
-            new SaveRoomAction(database.getConnection(), room, serializer);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        database.execute(new SaveRoomAction(room, serializer));
     }
 
     @Override
     public Optional<Room> fetch(String id) {
-        try {
-            return new FetchRoomQuery(database.getConnection(), id, deserializer, playerStore).execute();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        return database.query(new FetchRoomQuery(id, new RoomRowMapper(deserializer, playerStore)));
     }
 
     @Override
     public List<Room> fetchAll() {
-        try {
-            return new FetchAllRoomsQuery(database.getConnection(), deserializer, playerStore).execute();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        return database.query(new FetchAllRoomsQuery(new RoomRowMapper(deserializer, playerStore)));
     }
 }

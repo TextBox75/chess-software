@@ -6,21 +6,27 @@ import software.ulpgc.chess.architecture.ports.Deserializer;
 import software.ulpgc.chess.architecture.ports.Serializer;
 import software.ulpgc.chess.architecture.ports.Store;
 import software.ulpgc.chess.infrastructure.adapters.api.ChessServer;
+import software.ulpgc.chess.infrastructure.adapters.persistance.actions.CreatePlayerTableAction;
+import software.ulpgc.chess.infrastructure.adapters.persistance.actions.CreateRoomTableAction;
 import software.ulpgc.chess.infrastructure.adapters.serialization.JsonDeserializer;
 import software.ulpgc.chess.infrastructure.adapters.serialization.JsonSerializer;
 import software.ulpgc.chess.infrastructure.adapters.persistance.*;
 
 import java.nio.file.Path;
+import java.util.List;
 
 public class Main {
 
+    // TODO: testing
+    // TODO: moveSolver y statusSolver en model??
     // TODO: promociones
-    // TODO: podemos cargar en una lista las acciones a correr a initializeSchema?
-    // TODO: podría chess server encargarse de inicializar la base de datos?
-    // TODO: podemos aplicar dry en playerStore y roomStore
 
     public static void main() {
-        SqliteDatabase database = new SqliteDatabase(Path.of("data/chess.db"));
+        SqliteDatabase database = new SqliteDatabase(
+                Path.of("data/chess.db"),
+                List.of(new CreatePlayerTableAction(),
+                        new CreateRoomTableAction())
+        );
 
         Serializer serializer = new JsonSerializer();
         Deserializer deserializer = new JsonDeserializer();

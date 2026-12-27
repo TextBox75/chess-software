@@ -20,28 +20,16 @@ public class SqlitePlayerStore implements Store<Player, Integer> {
 
     @Override
     public void save(Player player) {
-        try {
-            new SavePlayerAction(database.getConnection(), player);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        database.execute(new SavePlayerAction(player));
     }
 
     @Override
     public Optional<Player> fetch(Integer id) {
-        try {
-            return new FetchPlayerQuery(database.getConnection(), id).execute();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        return database.query(new FetchPlayerQuery(id));
     }
 
     @Override
     public List<Player> fetchAll() {
-        try {
-            return new FetchAllPlayersQuery(database.getConnection()).execute();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        return database.query(new FetchAllPlayersQuery());
     }
 }

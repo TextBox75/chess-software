@@ -1,8 +1,6 @@
-package software.ulpgc.chess.architecture.domain.solvers;
+package software.ulpgc.chess.architecture.model.game;
 
 import software.ulpgc.chess.architecture.model.board.Board;
-import software.ulpgc.chess.architecture.model.game.Move;
-import software.ulpgc.chess.architecture.model.game.Position;
 
 import java.util.Optional;
 

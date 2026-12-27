@@ -3,7 +3,6 @@ package software.ulpgc.chess.infrastructure.adapters.command;
 import io.javalin.http.Context;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.infrastructure.adapters.mapping.RoomDto;
-import software.ulpgc.chess.architecture.ports.Command;
 import software.ulpgc.chess.architecture.ports.Serializer;
 import software.ulpgc.chess.architecture.ports.Store;
 import software.ulpgc.chess.infrastructure.adapters.mapping.RoomMapper;

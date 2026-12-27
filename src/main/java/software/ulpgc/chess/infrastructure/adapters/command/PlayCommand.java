@@ -5,7 +5,6 @@ import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.infrastructure.adapters.api.request.PlayRequest;
-import software.ulpgc.chess.architecture.ports.Command;
 import software.ulpgc.chess.architecture.ports.Deserializer;
 import software.ulpgc.chess.architecture.ports.Store;
 import software.ulpgc.chess.architecture.usecase.PlayUseCase;

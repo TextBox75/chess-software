@@ -1,8 +1,7 @@
 package software.ulpgc.chess.infrastructure.adapters.persistance.actions;
 
-import software.ulpgc.chess.architecture.ports.Action;
-
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -20,15 +19,10 @@ public class CreateRoomTableAction implements Action {
                 );
                 """;
 
-    private final Connection conn;
-
-    public CreateRoomTableAction(Connection conn) {
-        this.conn = conn;
-    }
-
     @Override
-    public void execute() throws SQLException {
-        Statement stmt = conn.createStatement();
-        stmt.execute(SQL);
+    public void execute(Connection conn) throws SQLException {
+        try (Statement stmt = conn.createStatement()) {
+            stmt.execute(SQL);
+        }
     }
 }

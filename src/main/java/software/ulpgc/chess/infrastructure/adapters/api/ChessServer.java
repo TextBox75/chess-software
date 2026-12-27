@@ -4,7 +4,7 @@ import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
-import software.ulpgc.chess.architecture.ports.Command;
+import software.ulpgc.chess.infrastructure.adapters.command.Command;
 import software.ulpgc.chess.architecture.ports.Deserializer;
 import software.ulpgc.chess.architecture.ports.Serializer;
 import software.ulpgc.chess.architecture.ports.Store;

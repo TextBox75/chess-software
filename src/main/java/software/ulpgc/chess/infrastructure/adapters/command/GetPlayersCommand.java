@@ -2,7 +2,6 @@ package software.ulpgc.chess.infrastructure.adapters.command;
 
 import io.javalin.http.Context;
 import software.ulpgc.chess.architecture.model.room.Player;
-import software.ulpgc.chess.architecture.ports.Command;
 import software.ulpgc.chess.architecture.ports.Serializer;
 import software.ulpgc.chess.architecture.ports.Store;
 

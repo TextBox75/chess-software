@@ -1,8 +1,8 @@
 package software.ulpgc.chess.architecture.domain;
 
-import software.ulpgc.chess.architecture.domain.solvers.CheckStatusSolver;
-import software.ulpgc.chess.architecture.domain.solvers.CheckmateStatusSolver;
-import software.ulpgc.chess.architecture.domain.solvers.StalemateStatusSolver;
+import software.ulpgc.chess.architecture.domain.solvers.status.CheckStatusSolver;
+import software.ulpgc.chess.architecture.domain.solvers.status.CheckmateStatusSolver;
+import software.ulpgc.chess.architecture.domain.solvers.status.StalemateStatusSolver;
 import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.game.*;
 

@@ -4,7 +4,6 @@ import io.javalin.http.Context;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.infrastructure.adapters.api.request.JoinRoomRequest;
-import software.ulpgc.chess.architecture.ports.Command;
 import software.ulpgc.chess.architecture.ports.Deserializer;
 import software.ulpgc.chess.architecture.ports.Store;
 import software.ulpgc.chess.architecture.usecase.JoinRoomUseCase;
