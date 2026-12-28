@@ -6,6 +6,8 @@ import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.architecture.model.room.RoomStatus;
 
+import java.util.Optional;
+
 import static software.ulpgc.chess.architecture.model.room.RoomStatus.*;
 import static software.ulpgc.chess.architecture.model.room.RoomStatus.PLAYING;
 
@@ -23,13 +25,13 @@ public class RoomEngine {
                 room.code(),
                 PLAYING,
                 room.whitePlayer(),
-                player,
-                Game.initial()
+                Optional.of(player),
+                Optional.of(Game.initial())
         );
     }
 
     public Room play(Square from, Square to) {
-        Game nextGame = new GameEngine(room.game()).play(from, to);
+        Game nextGame = new GameEngine(room.game().get()).play(from, to);
         RoomStatus nextStatus = nextGame.isFinished() ? FINISHED : PLAYING;
 
         return new Room(
@@ -38,7 +40,7 @@ public class RoomEngine {
                 nextStatus,
                 room.whitePlayer(),
                 room.blackPlayer(),
-                nextGame
+                Optional.of(nextGame)
         );
     }
 }

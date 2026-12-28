@@ -5,7 +5,6 @@ import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
-import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
 
 import java.io.IOException;
@@ -18,9 +17,7 @@ public class OptionalTypeAdapterFactory implements TypeAdapterFactory {
     @Override
     @SuppressWarnings("unchecked")
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-        if (type.getRawType() != Optional.class) {
-            return null;
-        }
+        if (type.getRawType() != Optional.class) return null;
 
         Type innerType = ((ParameterizedType) type.getType()).getActualTypeArguments()[0];
         TypeAdapter<Object> delegate = (TypeAdapter<Object>) gson.getAdapter(TypeToken.get(innerType));
@@ -28,20 +25,12 @@ public class OptionalTypeAdapterFactory implements TypeAdapterFactory {
         return new TypeAdapter<>() {
             @Override
             public void write(JsonWriter out, T value) throws IOException {
-                Optional<?> optional = (Optional<?>) value;
-                if (optional == null || optional.isEmpty()) {
-                    out.nullValue();
-                } else {
-                    delegate.write(out, optional.get());
-                }
+                Optional<Object> optional = (Optional<Object>) value;
+                delegate.write(out, optional == null ? null : optional.orElse(null));
             }
 
             @Override
             public T read(JsonReader in) throws IOException {
-                if (in.peek() == JsonToken.NULL) {
-                    in.nextNull();
-                    return (T) Optional.empty();
-                }
                 return (T) Optional.ofNullable(delegate.read(in));
             }
         };

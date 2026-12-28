@@ -5,7 +5,7 @@ import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.infrastructure.adapters.api.request.PlayRequest;
-import software.ulpgc.chess.architecture.ports.Deserializer;
+import software.ulpgc.chess.architecture.ports.GenericDeserializer;
 import software.ulpgc.chess.architecture.ports.Store;
 import software.ulpgc.chess.architecture.usecase.PlayUseCase;
 
@@ -14,9 +14,9 @@ public class PlayCommand implements Command {
     private final Context ctx;
     private final Store<Room, String> roomStore;
     private final Store<Player, Integer> playerStore;
-    private final Deserializer deserializer;
+    private final GenericDeserializer deserializer;
 
-    public PlayCommand(Store<Room, String> roomStore, Store<Player, Integer> playerStore, Context ctx, Deserializer deserializer) {
+    public PlayCommand(Store<Room, String> roomStore, Store<Player, Integer> playerStore, Context ctx, GenericDeserializer deserializer) {
         this.ctx = ctx;
         this.roomStore = roomStore;
         this.playerStore = playerStore;

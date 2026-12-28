@@ -11,8 +11,8 @@ import software.ulpgc.chess.architecture.model.game.GameStatus;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.architecture.model.room.RoomStatus;
-import software.ulpgc.chess.architecture.ports.Deserializer;
-import software.ulpgc.chess.architecture.ports.Serializer;
+import software.ulpgc.chess.architecture.ports.GenericDeserializer;
+import software.ulpgc.chess.architecture.ports.GenericSerializer;
 import software.ulpgc.chess.architecture.ports.Store;
 import software.ulpgc.chess.architecture.usecase.CreateRoomUseCase;
 import software.ulpgc.chess.architecture.usecase.JoinRoomUseCase;
@@ -36,8 +36,8 @@ class RoomTest {
     Path tempDir;
 
     private Path dbPath;
-    private Serializer serializer;
-    private Deserializer deserializer;
+    private GenericSerializer serializer;
+    private GenericDeserializer deserializer;
     private Store<Player, Integer> playerStore;
     private Store<Room, String> roomStore;
 
@@ -48,8 +48,8 @@ class RoomTest {
     @BeforeEach
     void setUp() {
         dbPath = tempDir.resolve("test-chess.db");
-        serializer = new JsonSerializer();     // tu adaptador real
-        deserializer = new JsonDeserializer(); // tu adaptador real
+        serializer = new JsonSerializer();
+        deserializer = new JsonDeserializer();
 
         SqliteDatabase db = newDatabase();
         playerStore = new SqlitePlayerStore(db);
@@ -71,7 +71,6 @@ class RoomTest {
         ));
     }
 
-    // --- Helpers: ajusta solo estas 3 líneas a las firmas exactas de tus UseCases ---
     private Room createRoom(String name, Integer playerId) {
         return new CreateRoomUseCase(roomStore, playerStore, name, playerId).execute();
     }
@@ -99,7 +98,8 @@ class RoomTest {
             assertEquals("Sala Principal", persisted.name());
             assertEquals(RoomStatus.WAITING, persisted.status());
             assertEquals(ana, persisted.whitePlayer());
-            assertNull(persisted.blackPlayer());
+            assertTrue(persisted.blackPlayer().isEmpty());
+            assertTrue(persisted.game().isEmpty());
         }
 
         @Test
@@ -131,11 +131,12 @@ class RoomTest {
             Room persisted = roomStore.fetch(created.code()).orElseThrow();
             assertEquals(RoomStatus.PLAYING, persisted.status());
             assertEquals(ana, persisted.whitePlayer());
-            assertEquals(luis, persisted.blackPlayer());
-            assertNotNull(persisted.game());
-            assertEquals(GameStatus.PLAYING, persisted.game().status());
-            assertEquals(Side.WHITE, persisted.game().position().state().side());
-            assertTrue(persisted.game().moves().isEmpty());
+            assertTrue(persisted.blackPlayer().isPresent());
+            assertEquals(luis, persisted.blackPlayer().orElseThrow());
+            assertTrue(persisted.game().isPresent());
+            assertEquals(GameStatus.PLAYING, persisted.game().orElseThrow().status());
+            assertEquals(Side.WHITE, persisted.game().orElseThrow().position().state().side());
+            assertTrue(persisted.game().orElseThrow().moves().isEmpty());
         }
 
         @Test
@@ -203,8 +204,9 @@ class RoomTest {
             }
 
             Room persisted = roomStore.fetch(code).orElseThrow();
-            assertEquals(Side.WHITE, persisted.game().position().state().side());
-            assertTrue(persisted.game().moves().isEmpty());
+            var game = persisted.game().orElseThrow();
+            assertEquals(Side.WHITE, game.position().state().side());
+            assertTrue(game.moves().isEmpty());
         }
 
         @Test
@@ -234,9 +236,10 @@ class RoomTest {
             Store<Room, String> restartedRoomStore = new SqliteRoomStore(restartedDb, restartedPlayerStore, serializer, deserializer);
 
             Room reloaded = restartedRoomStore.fetch(code).orElseThrow();
+            var game = reloaded.game().orElseThrow();
             assertEquals("Sala Mate", reloaded.name());
-            assertEquals(7, reloaded.game().moves().size());
-            assertEquals(GameStatus.CHECKMATE, reloaded.game().status());
+            assertEquals(7, game.moves().size());
+            assertEquals(GameStatus.CHECKMATE, game.status());
         }
     }
 }

@@ -13,7 +13,7 @@ public class CreateRoomTableAction implements Action {
                     status TEXT NOT NULL,
                     white_player_id INTEGER,
                     black_player_id INTEGER,
-                    game_json TEXT,
+                    game TEXT,
                     FOREIGN KEY (white_player_id) REFERENCES players(id),
                     FOREIGN KEY (black_player_id) REFERENCES players(id)
                 );

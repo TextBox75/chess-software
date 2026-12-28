@@ -5,7 +5,7 @@ public record Player(String name, int id) {
     public static Player create(String name) {
         return new Player(
                 name,
-                name.hashCode()
+                Math.abs(name.hashCode())
         );
     }
 

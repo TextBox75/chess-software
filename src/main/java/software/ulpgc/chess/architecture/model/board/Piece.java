@@ -67,4 +67,8 @@ public enum Piece {
     public Piece defaultPromote() {
         return this.isWhite() ? WhiteQueen : BlackQueen;
     }
+
+    public char getFenSymbol() {
+        return fenSymbol;
+    }
 }

@@ -1,8 +1,8 @@
 package software.ulpgc.chess.architecture.domain;
 
+import software.ulpgc.chess.architecture.domain.solvers.move.MoveSolver;
 import software.ulpgc.chess.architecture.domain.solvers.move.CastlingSolver;
 import software.ulpgc.chess.architecture.domain.solvers.move.EnPassantSolver;
-import software.ulpgc.chess.architecture.model.game.MoveSolver;
 import software.ulpgc.chess.architecture.domain.solvers.move.NormalMoveSolver;
 import software.ulpgc.chess.architecture.domain.updaters.CastlingRightUpdater;
 import software.ulpgc.chess.architecture.domain.updaters.EnPassantUpdater;

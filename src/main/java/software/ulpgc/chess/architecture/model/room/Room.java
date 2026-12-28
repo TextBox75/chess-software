@@ -3,6 +3,8 @@ package software.ulpgc.chess.architecture.model.room;
 import software.ulpgc.chess.architecture.domain.CodeGenerator;
 import software.ulpgc.chess.architecture.model.game.Game;
 
+import java.util.Optional;
+
 import static software.ulpgc.chess.architecture.model.room.RoomStatus.*;
 
 public record Room(
@@ -10,8 +12,8 @@ public record Room(
         String code,
         RoomStatus status,
         Player whitePlayer,
-        Player blackPlayer,
-        Game game
+        Optional<Player> blackPlayer,
+        Optional<Game> game
 )
 {
     public static Room initial(String name, Player player) {
@@ -20,8 +22,8 @@ public record Room(
                 CodeGenerator.generate(),
                 WAITING,
                 player,
-                null,
-                null
+                Optional.empty(),
+                Optional.empty()
         );
     }
 }

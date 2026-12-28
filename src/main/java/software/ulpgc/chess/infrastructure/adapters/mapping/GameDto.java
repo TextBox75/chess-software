@@ -7,5 +7,6 @@ import java.util.List;
 public record GameDto(
         String turn,
         String status,
+        String fenPosition,
         List<Move> moves
 ) { }

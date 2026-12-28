@@ -1,5 +1,6 @@
 package software.ulpgc.chess.architecture.domain;
 
+import software.ulpgc.chess.architecture.domain.solvers.status.GameStatusSolver;
 import software.ulpgc.chess.architecture.domain.solvers.status.CheckStatusSolver;
 import software.ulpgc.chess.architecture.domain.solvers.status.CheckmateStatusSolver;
 import software.ulpgc.chess.architecture.domain.solvers.status.StalemateStatusSolver;

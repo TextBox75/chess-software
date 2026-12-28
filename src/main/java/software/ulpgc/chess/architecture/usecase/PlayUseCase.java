@@ -39,8 +39,8 @@ public record PlayUseCase(
     }
 
     private void validateTurn(Room room, Player player) {
-        Side turn = room.game().position().state().side();
-        Player expected = (turn == Side.WHITE) ? room.whitePlayer() : room.blackPlayer();
+        Side turn = room.game().get().position().state().side();
+        Player expected = (turn == Side.WHITE) ? room.whitePlayer() : room.blackPlayer().get();
         if (!player.equals(expected)) {
             throw new IllegalStateException("No es tu turno.");
         }

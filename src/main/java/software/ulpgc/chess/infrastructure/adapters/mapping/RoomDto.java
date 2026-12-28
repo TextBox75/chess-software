@@ -4,6 +4,6 @@ public record RoomDto(
         String name,
         String code,
         String status,
-        String whitePlayer,
-        String blackPlayer
+        int whitePlayer,
+        int blackPlayer
 ) { }
