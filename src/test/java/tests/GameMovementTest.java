@@ -62,7 +62,7 @@ class GameMovementTest {
         @DisplayName("Estado inicial: turno de blancas, historial vacío y todos los enroques disponibles")
         void initialGameState() {
             assertEquals(Side.WHITE, game.position().state().side());
-            assertEquals(GameStatus.PLAYING, game.status());
+            assertEquals(GameStatus.ACTIVE, game.status());
             assertTrue(game.moves().isEmpty());
             assertTrue(game.position().state().enPassantTarget().isEmpty());
             assertEquals(CastlingRight.all(), game.position().state().castlingRights());
@@ -261,7 +261,7 @@ class GameMovementTest {
                     )),
                     new State(Side.WHITE, Set.of(), Optional.of(Square.of("d6")))
             );
-            Game pinnedGame = new Game(pinnedPosition, GameStatus.PLAYING, List.of());
+            Game pinnedGame = new Game(pinnedPosition, GameStatus.ACTIVE, List.of());
 
             assertIllegal(pinnedGame, "e5", "d6");
         }

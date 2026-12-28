@@ -26,12 +26,12 @@ public class RoomEngine {
                 PLAYING,
                 room.whitePlayer(),
                 Optional.of(player),
-                Optional.of(Game.initial())
+                room.game()
         );
     }
 
     public Room play(Square from, Square to) {
-        Game nextGame = new GameEngine(room.game().get()).play(from, to);
+        Game nextGame = new GameEngine(room.game()).play(from, to);
         RoomStatus nextStatus = nextGame.isFinished() ? FINISHED : PLAYING;
 
         return new Room(
@@ -40,7 +40,7 @@ public class RoomEngine {
                 nextStatus,
                 room.whitePlayer(),
                 room.blackPlayer(),
-                Optional.of(nextGame)
+                nextGame
         );
     }
 }

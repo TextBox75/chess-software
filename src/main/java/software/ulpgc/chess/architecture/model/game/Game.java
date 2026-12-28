@@ -8,7 +8,7 @@ public record Game(Position position, GameStatus status, List<Move> moves) {
     public static Game initial() {
         return new Game(
                 Position.initial(),
-                PLAYING,
+                ACTIVE,
                 List.of()
         );
     }

@@ -13,7 +13,7 @@ public record Room(
         RoomStatus status,
         Player whitePlayer,
         Optional<Player> blackPlayer,
-        Optional<Game> game
+        Game game
 )
 {
     public static Room initial(String name, Player player) {
@@ -23,7 +23,7 @@ public record Room(
                 WAITING,
                 player,
                 Optional.empty(),
-                Optional.empty()
+                Game.initial()
         );
     }
 }

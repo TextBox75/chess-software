@@ -38,7 +38,7 @@ public class SaveRoomAction implements Action {
     @Override
     public void execute(Connection conn) throws SQLException {
         RoomDto roomDto = roomToDtoMapper.map(this.room);
-        GameDto gameDto = gameToDtoMapper.map(room.game().get());
+        GameDto gameDto = gameToDtoMapper.map(room.game());
 
         try (PreparedStatement ps = conn.prepareStatement(SQL)) {
             ps.setString(1, roomDto.code());

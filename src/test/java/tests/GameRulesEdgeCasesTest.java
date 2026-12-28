@@ -65,7 +65,7 @@ class GameRulesEdgeCasesTest {
 
             // Bloquear con g7 -> g6 sí es legal y resuelve el jaque
             Game resolved = playSequence(inCheck, "g7", "g6");
-            assertEquals(GameStatus.PLAYING, resolved.status());
+            assertEquals(GameStatus.ACTIVE, resolved.status());
             assertEquals(Side.WHITE, resolved.position().state().side());
         }
 

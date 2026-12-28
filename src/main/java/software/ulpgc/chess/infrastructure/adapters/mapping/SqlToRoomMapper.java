@@ -32,7 +32,7 @@ public class SqlToRoomMapper implements Mapper<Room, ResultSet> {
                     row.getString("name"),
                     row.getString("code"),
                     RoomStatus.valueOf(row.getString("status")),
-                    findWhitePlayer(row),
+                    findPlayer(row, "white_player_id").get(),
                     findPlayer(row, "black_player_id"),
                     readGame(row)
             );
@@ -46,20 +46,12 @@ public class SqlToRoomMapper implements Mapper<Room, ResultSet> {
         return rows.stream().map(this::map).toList();
     }
 
-    private Player findWhitePlayer(ResultSet row) throws SQLException {
-        return findPlayer(row, "white_player_id")
-                .orElseThrow(() -> new IllegalStateException("Room without white player"));
-    }
-
     private Optional<Player> findPlayer(ResultSet row, String column) throws SQLException {
         int id = row.getInt(column);
         return row.wasNull() ? Optional.empty() : playerStore.fetch(id);
     }
 
-    private Optional<Game> readGame(ResultSet row) throws SQLException {
-        return Optional.ofNullable(row.getString("game"))
-                .filter(Predicate.not(String::isBlank))
-                .map(json -> deserializer.deserialize(json, GameDto.class))
-                .map(gameMapper::map);
+    private Game readGame(ResultSet row) throws SQLException {
+        return gameMapper.map(deserializer.deserialize(row.getString("game"), GameDto.class));
     }
 }

@@ -53,6 +53,6 @@ public class GameEngine {
                 .map(solver -> solver.solve(context))
                 .flatMap(Optional::stream)
                 .findFirst()
-                .orElse(GameStatus.PLAYING);
+                .orElse(GameStatus.ACTIVE);
     }
 }

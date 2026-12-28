@@ -21,7 +21,7 @@ class GameEngineTest {
 
     @Test
     void should_start_in_playing_status_with_no_moves() {
-        assertEquals(GameStatus.PLAYING, game.status());
+        assertEquals(GameStatus.ACTIVE, game.status());
         assertTrue(game.moves().isEmpty());
     }
 
@@ -30,7 +30,7 @@ class GameEngineTest {
         Game updated = engine.play(Square.of("e2"), Square.of("e4"));
 
         assertEquals(1, updated.moves().size());
-        assertEquals(GameStatus.PLAYING, updated.status());
+        assertEquals(GameStatus.ACTIVE, updated.status());
         assertNotEquals(game, updated);
     }
 

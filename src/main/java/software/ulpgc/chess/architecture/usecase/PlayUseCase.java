@@ -5,9 +5,12 @@ import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
+import software.ulpgc.chess.architecture.model.room.RoomStatus;
 import software.ulpgc.chess.architecture.ports.Store;
 
 import java.util.Optional;
+
+import static software.ulpgc.chess.architecture.model.room.RoomStatus.WAITING;
 
 public record PlayUseCase(
         Store<Room, String> roomStore,
@@ -32,6 +35,10 @@ public record PlayUseCase(
             throw new IllegalStateException("Room " + code + " not found");
         }
 
+        if (room.get().status() == WAITING) {
+            throw new IllegalStateException("Room " + code + " is in WAITING state");
+        }
+
         validateTurn(room.get(), player.get());
         Room updated = new RoomEngine(room.get()).play(from, to);
         roomStore.save(updated);
@@ -39,7 +46,7 @@ public record PlayUseCase(
     }
 
     private void validateTurn(Room room, Player player) {
-        Side turn = room.game().get().position().state().side();
+        Side turn = room.game().position().state().side();
         Player expected = (turn == Side.WHITE) ? room.whitePlayer() : room.blackPlayer().get();
         if (!player.equals(expected)) {
             throw new IllegalStateException("No es tu turno.");

@@ -25,6 +25,6 @@ public class GetGameCommand implements Command {
     public void execute() {
         String code = ctx.pathParam("code");
         Optional<Room> room = roomStore.fetch(code);
-        room.ifPresent(value -> ctx.result(serializer.serialize(gameToDtoMapper.map(value.game().get()))));
+        room.ifPresent(value -> ctx.result(serializer.serialize(gameToDtoMapper.map(value.game()))));
     }
 }

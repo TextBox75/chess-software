@@ -6,6 +6,10 @@ import software.ulpgc.chess.architecture.ports.ClassSerializer;
 import software.ulpgc.chess.architecture.ports.Mapper;
 
 import java.util.List;
+import java.util.Optional;
+
+import static software.ulpgc.chess.architecture.model.board.Side.WHITE;
+import static software.ulpgc.chess.architecture.model.room.RoomStatus.PLAYING;
 
 public class GameToDtoMapper implements Mapper<GameDto, Game> {
 

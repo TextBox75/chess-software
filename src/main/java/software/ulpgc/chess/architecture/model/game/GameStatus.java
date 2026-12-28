@@ -1,7 +1,7 @@
 package software.ulpgc.chess.architecture.model.game;
 
 public enum GameStatus {
-    PLAYING,
+    ACTIVE,
     CHECK,
     CHECKMATE,
     STALEMATE

@@ -19,10 +19,9 @@ public class Main {
     // TODO: front-end
     // TODO: promociones
 
-    // TODO: Room DTO possible nulls
     // TODO: los use case deberían tener todos sus parámetros en constructor (y mirar los focken ifs)
-    // TODO: los atributos deben ser interfaces o clases?
     // TODO: graciosísimo lo de instanciar un serializador/deserializador FEN
+    // TODO: estado de resignado
 
     public static void main() {
         SqliteDatabase database = new SqliteDatabase(
