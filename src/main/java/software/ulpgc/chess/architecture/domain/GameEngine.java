@@ -47,7 +47,7 @@ public class GameEngine {
             throw new IllegalStateException("El movimiento no es valido");
         }
 
-        if (this.game.status() != ACTIVE) {
+        if (this.game.status() != ACTIVE && this.game.status() != CHECK) {
             throw new IllegalStateException("El juego ha acabado");
         }
 
@@ -64,7 +64,7 @@ public class GameEngine {
 
     public Game resign(Side side) {
         if (game.status() != GameStatus.ACTIVE) {
-            throw new IllegalStateException("Game is already finished");
+            throw new IllegalStateException("El juego ha acabado");
         }
         return new Game(game.position(), RESIGNED, game.moves(), Optional.of(side.opposite()));
     }

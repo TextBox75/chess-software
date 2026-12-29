@@ -18,7 +18,6 @@ import java.util.List;
 
 public class Main {
     // TODO: front-end
-    // TODO: promociones
 
     public static void main() {
         SqliteDatabase database = new SqliteDatabase(

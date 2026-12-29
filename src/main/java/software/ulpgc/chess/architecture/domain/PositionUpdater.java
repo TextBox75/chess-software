@@ -27,10 +27,11 @@ public class PositionUpdater {
     }
 
     private List<SolverEntry> createSolversFor() {
+        MoveClassifier classifier = new MoveClassifier(position);
         return List.of(
-                new SolverEntry(this::isCastling, new CastlingSolver()),
-                new SolverEntry(this::isEnPassant, new EnPassantSolver()),
-                new SolverEntry(this::isPromotion, new PromotionSolver()),
+                new SolverEntry(classifier::isCastling, new CastlingSolver()),
+                new SolverEntry(classifier::isEnPassant, new EnPassantSolver()),
+                new SolverEntry(classifier::isPromotion, new PromotionSolver()),
                 new SolverEntry(move -> true, new NormalMoveSolver())
         );
     }
@@ -62,26 +63,5 @@ public class PositionUpdater {
                         (s1, s2) -> s2
                 );
         return this.position.state().next(updated.castlingRights(), updated.enPassantTarget());
-    }
-
-    private boolean isCastling(Move move) {
-        return position.board().pieceAt(move.from())
-                .filter(Piece::isKing)
-                .isPresent()
-                && move.isHorizontal()
-                && move.fileDifference() == 2;
-    }
-
-    private boolean isEnPassant(Move move) {
-        return position.board().pieceAt(move.from())
-                .filter(Piece::isPawn)
-                .isPresent()
-                && position.state().enPassantTarget()
-                .filter(target -> target.equals(move.to()))
-                .isPresent();
-    }
-
-    private boolean isPromotion(Move move) {
-        return move.promotion().isPresent();
     }
 }

@@ -17,22 +17,32 @@ public class OptionalTypeAdapterFactory implements TypeAdapterFactory {
     @Override
     @SuppressWarnings("unchecked")
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-        if (type.getRawType() != Optional.class) return null;
+        if (type.getRawType() != Optional.class) return null; // no, solo Optional
 
-        Type innerType = ((ParameterizedType) type.getType()).getActualTypeArguments()[0];
-        TypeAdapter<Object> delegate = (TypeAdapter<Object>) gson.getAdapter(TypeToken.get(innerType));
+        Type contentType = ((ParameterizedType) type.getType()).getActualTypeArguments()[0];
 
-        return new TypeAdapter<>() {
-            @Override
-            public void write(JsonWriter out, T value) throws IOException {
-                Optional<Object> optional = (Optional<Object>) value;
-                delegate.write(out, optional == null ? null : optional.orElse(null));
-            }
+        TypeAdapter<Object> contentAdapter =
+                (TypeAdapter<Object>) gson.getAdapter(TypeToken.get(contentType));
 
-            @Override
-            public T read(JsonReader in) throws IOException {
-                return (T) Optional.ofNullable(delegate.read(in));
-            }
-        };
+        return (TypeAdapter<T>) new OptionalTypeAdapter<>(contentAdapter);
+    }
+
+    private static class OptionalTypeAdapter<C> extends TypeAdapter<Optional<C>> {
+        private final TypeAdapter<C> contentAdapter;
+
+        private OptionalTypeAdapter(TypeAdapter<C> contentAdapter) {
+            this.contentAdapter = contentAdapter;
+        }
+
+        @Override
+        public void write(JsonWriter out, Optional<C> optional) throws IOException {
+            C content = optional == null ? null : optional.orElse(null);
+            contentAdapter.write(out, content);
+        }
+
+        @Override
+        public Optional<C> read(JsonReader in) throws IOException {
+            return Optional.ofNullable(contentAdapter.read(in));
+        }
     }
 }

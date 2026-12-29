@@ -38,14 +38,11 @@ class GameRulesEdgeCasesTest {
     }
 
     private void assertIllegal(Game current, String from, String to) {
-        Game result = new GameEngine(current).play(Square.of(from), Square.of(to));
-        assertSame(current, result,
-                "El movimiento " + from + " -> " + to + " debería ser ilegal y devolver 'this'");
-        assertEquals(current.position().state().side(), result.position().state().side(),
-                "El turno no debe cambiar tras un movimiento ilegal");
-        assertEquals(current.moves().size(), result.moves().size(),
-                "El historial no debe crecer tras un movimiento ilegal");
+        assertThrows(IllegalStateException.class,
+                () -> new GameEngine(current).play(Square.of(from), Square.of(to)),
+                "El movimiento " + from + " -> " + to + " debería lanzar excepción por ser ilegal");
     }
+
 
     @Nested
     @DisplayName("Jaque, bloqueo y clavadas (Pins)")
