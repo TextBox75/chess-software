@@ -17,7 +17,7 @@ public class FetchAllPlayersQuery implements Query<List<Player>> {
         try (Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(SQL)) {
             while (rs.next()) {
-                players.add(new Player(rs.getString("name"), rs.getInt("id")));
+                players.add(new Player(rs.getString("name"), rs.getString("id")));
             }
         }
         return players;

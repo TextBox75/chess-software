@@ -11,10 +11,10 @@ import software.ulpgc.chess.architecture.usecase.JoinRoomUseCase;
 public class JoinRoomCommand implements Command {
     private final Context ctx;
     private final Store<Room, String> roomStore;
-    private final Store<Player, Integer> playerStore;
+    private final Store<Player, String> playerStore;
     private final GenericDeserializer deserializer;
 
-    public JoinRoomCommand(Store<Room, String> roomStore, Store<Player, Integer> playerStore, Context ctx, GenericDeserializer deserializer) {
+    public JoinRoomCommand(Store<Room, String> roomStore, Store<Player, String> playerStore, Context ctx, GenericDeserializer deserializer) {
         this.ctx = ctx;
         this.roomStore = roomStore;
         this.playerStore = playerStore;
@@ -25,6 +25,7 @@ public class JoinRoomCommand implements Command {
     public void execute() {
         JoinRoomRequest body = deserializer.deserialize(ctx.body(), JoinRoomRequest.class);
         String code = ctx.pathParam("code");
-        new JoinRoomUseCase(roomStore, playerStore, code, Integer.parseInt(body.id())).execute();
+        JoinRoomUseCase.JoinRoomInput input = new JoinRoomUseCase.JoinRoomInput(code, body.playerId());
+        new JoinRoomUseCase(roomStore, playerStore).execute(input);
     }
 }

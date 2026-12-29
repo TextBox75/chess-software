@@ -1,11 +1,13 @@
 package software.ulpgc.chess.architecture.model.room;
 
-public record Player(String name, int id) {
+import java.util.UUID;
+
+public record Player(String name, String id) {
 
     public static Player create(String name) {
         return new Player(
                 name,
-                Math.abs(name.hashCode())
+                UUID.randomUUID().toString()
         );
     }
 

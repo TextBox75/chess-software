@@ -7,7 +7,7 @@ import java.sql.Statement;
 public class CreatePlayerTableAction implements Action {
     private final static String SQL = """
                 CREATE TABLE IF NOT EXISTS players (
-                    id INTEGER PRIMARY KEY,
+                    id TEXT PRIMARY KEY,
                     name TEXT NOT NULL
                 );
                 """;

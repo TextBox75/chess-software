@@ -1,27 +1,24 @@
 package software.ulpgc.chess.architecture;
 
+import software.ulpgc.chess.architecture.model.game.Game;
+import software.ulpgc.chess.architecture.model.game.Position;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
-import software.ulpgc.chess.architecture.ports.GenericDeserializer;
-import software.ulpgc.chess.architecture.ports.GenericSerializer;
-import software.ulpgc.chess.architecture.ports.Store;
+import software.ulpgc.chess.architecture.ports.*;
 import software.ulpgc.chess.infrastructure.adapters.api.ChessServer;
+import software.ulpgc.chess.infrastructure.adapters.mapping.*;
 import software.ulpgc.chess.infrastructure.adapters.persistance.actions.CreatePlayerTableAction;
 import software.ulpgc.chess.infrastructure.adapters.persistance.actions.CreateRoomTableAction;
-import software.ulpgc.chess.infrastructure.adapters.serialization.JsonDeserializer;
-import software.ulpgc.chess.infrastructure.adapters.serialization.JsonSerializer;
+import software.ulpgc.chess.infrastructure.adapters.serialization.*;
 import software.ulpgc.chess.infrastructure.adapters.persistance.*;
 
 import java.nio.file.Path;
+import java.sql.ResultSet;
 import java.util.List;
 
 public class Main {
     // TODO: front-end
     // TODO: promociones
-
-    // TODO: los use case deberían tener todos sus parámetros en constructor (y mirar los focken ifs)
-    // TODO: graciosísimo lo de instanciar un serializador/deserializador FEN
-    // TODO: estado de resignado
 
     public static void main() {
         SqliteDatabase database = new SqliteDatabase(
@@ -34,9 +31,34 @@ public class Main {
         GenericSerializer serializer = new JsonSerializer();
         GenericDeserializer deserializer = new JsonDeserializer();
 
-        Store<Player, Integer> playerStore = new SqlitePlayerStore(database);
-        Store<Room, String> roomStore = new SqliteRoomStore(database, playerStore, serializer, deserializer);
+        ClassSerializer<Position> fenSerializer = new FenPositionSerializer(
+                new FenBoardSerializer(),
+                new FenCastlingSerializer());
 
-        new ChessServer(roomStore, playerStore, serializer, deserializer).start(7070);
+        ClassDeserializer<Position> fenDeserializer = new FenPositionDeserializer(
+                new FenBoardDeserializer(),
+                new FenCastlingDeserializer()
+        );
+
+        Mapper<GameDto, Game> gameToDtoMapper = new GameToDtoMapper(fenSerializer);
+        Mapper<Game, GameDto> dtoToGameMapper = new DtoToGameMapper(fenDeserializer);
+
+        Store<Player, String> playerStore = new SqlitePlayerStore(database);
+        Mapper<Room, ResultSet> sqlToRoomMapper = new SqlToRoomMapper(deserializer, playerStore, dtoToGameMapper);
+
+        Store<Room, String> roomStore = new SqliteRoomStore(
+                database,
+                serializer,
+                gameToDtoMapper,
+                sqlToRoomMapper
+        );
+
+        new ChessServer(
+                roomStore,
+                playerStore,
+                serializer,
+                deserializer,
+                gameToDtoMapper
+        ).start(7070);
     }
 }

@@ -11,10 +11,6 @@ import java.util.Optional;
 public class EnPassantSolver implements MoveSolver {
     @Override
     public Optional<Board> solve(Position position, Move move) {
-        if (!new EnPassantRule(position).isLegal(move)) {
-            return Optional.empty();
-        }
-
         Square captured = Square.at(move.to().fileIndex(), move.from().rankIndex());
         Board nextBoard = position.board().without(captured);
         nextBoard = nextBoard.next(move.from(), move.to());

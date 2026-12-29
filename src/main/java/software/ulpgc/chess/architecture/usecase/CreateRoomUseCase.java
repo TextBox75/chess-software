@@ -6,20 +6,21 @@ import software.ulpgc.chess.architecture.ports.Store;
 
 import java.util.Optional;
 
-public record CreateRoomUseCase(Store<Room, String> roomStore, Store<Player, Integer> playerStore, String name, int id) implements UseCase<Room> {
-    @Override
-    public Room execute() {
+public record CreateRoomUseCase(Store<Room, String> roomStore, Store<Player, String> playerStore) implements UseCase<Room, CreateRoomUseCase.CreateRoomInput> {
 
-        Optional<Player> creator = playerStore.fetch(id);
+    public record CreateRoomInput(String name, String playerId) {}
+
+    @Override
+    public Room execute(CreateRoomInput input) {
+
+        Optional<Player> creator = playerStore.fetch(input.playerId());
 
         if (creator.isEmpty()) {
-            throw new IllegalArgumentException("Player " + id + " not found");
+            throw new IllegalArgumentException("Player " + input.playerId + " not found");
         }
 
-        playerStore.fetch(id);
-
-        Room room = Room.initial(name, creator.get());
-        while (isPresent(room.code())) room = Room.initial(name, creator.get());
+        Room room = Room.initial(input.name, creator.get());
+        while (isPresent(room.code())) room = Room.initial(input.name, creator.get());
         roomStore.save(room);
         return room;
     }

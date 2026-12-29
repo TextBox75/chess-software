@@ -11,8 +11,8 @@ public class CreateRoomTableAction implements Action {
                     code TEXT PRIMARY KEY,
                     name TEXT NOT NULL,
                     status TEXT NOT NULL,
-                    white_player_id INTEGER,
-                    black_player_id INTEGER,
+                    white_player_id TEXT,
+                    black_player_id TEXT,
                     game TEXT,
                     FOREIGN KEY (white_player_id) REFERENCES players(id),
                     FOREIGN KEY (black_player_id) REFERENCES players(id)

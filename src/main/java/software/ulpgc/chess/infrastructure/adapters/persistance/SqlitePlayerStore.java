@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class SqlitePlayerStore implements Store<Player, Integer> {
+public class SqlitePlayerStore implements Store<Player, String> {
     private final SqliteDatabase database;
 
     public SqlitePlayerStore(SqliteDatabase database) {
@@ -24,7 +24,7 @@ public class SqlitePlayerStore implements Store<Player, Integer> {
     }
 
     @Override
-    public Optional<Player> fetch(Integer id) {
+    public Optional<Player> fetch(String id) {
         return database.query(new FetchPlayerQuery(id));
     }
 

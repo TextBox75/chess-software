@@ -59,15 +59,6 @@ public enum Piece {
         return this.isWhite() == (side == WHITE);
     }
 
-    public boolean canPromote(Rank rank) {
-        if (!this.isPawn()) return false;
-        return this.isWhite() ? rank == Rank.R8 : rank == Rank.R1;
-    }
-
-    public Piece defaultPromote() {
-        return this.isWhite() ? WhiteQueen : BlackQueen;
-    }
-
     public char getFenSymbol() {
         return fenSymbol;
     }

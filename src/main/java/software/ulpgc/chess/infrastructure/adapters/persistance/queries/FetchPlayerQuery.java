@@ -10,21 +10,21 @@ import java.util.Optional;
 
 public class FetchPlayerQuery implements Query<Optional<Player>> {
     private final static String SQL = "SELECT * FROM players WHERE id = ?;";
-    private final Integer id;
+    private final String id;
 
-    public FetchPlayerQuery(Integer id) {
+    public FetchPlayerQuery(String id) {
         this.id = id;
     }
 
     @Override
     public Optional<Player> execute(Connection conn) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(SQL)) {
-            ps.setInt(1, id);
+            ps.setString(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) return Optional.empty();
                 return Optional.of(new Player(
                         rs.getString("name"),
-                        rs.getInt("id")
+                        rs.getString("id")
                 ));
             }
         }

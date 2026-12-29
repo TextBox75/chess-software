@@ -77,6 +77,12 @@ public record Board(Map<Square, Piece> pieces) {
         return pieceAt(next).isEmpty() && isPathClear(next, to);
     }
 
+    public Board with(Square square, Piece piece) {
+        Map<Square, Piece> pieces = new HashMap<>(this.pieces);
+        pieces.put(square, piece);
+        return new Board(pieces);
+    }
+
     public Board without(Square square) {
         Map<Square, Piece> pieces = new HashMap<>(this.pieces);
         pieces.remove(square);

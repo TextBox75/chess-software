@@ -1,9 +1,12 @@
 package software.ulpgc.chess.infrastructure.adapters.command;
 
 import io.javalin.http.Context;
+import software.ulpgc.chess.architecture.model.game.Game;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.architecture.ports.GenericSerializer;
+import software.ulpgc.chess.architecture.ports.Mapper;
 import software.ulpgc.chess.architecture.ports.Store;
+import software.ulpgc.chess.infrastructure.adapters.mapping.GameDto;
 import software.ulpgc.chess.infrastructure.adapters.mapping.GameToDtoMapper;
 
 import java.util.Optional;
@@ -12,9 +15,9 @@ public class GetGameCommand implements Command {
     private final Context ctx;
     private final Store<Room, String> roomStore;
     private final GenericSerializer serializer;
-    private final GameToDtoMapper gameToDtoMapper;
+    private final Mapper<GameDto, Game> gameToDtoMapper;
 
-    public GetGameCommand(Store<Room, String> roomStore, Context ctx, GenericSerializer serializer, GameToDtoMapper gameToDtoMapper) {
+    public GetGameCommand(Store<Room, String> roomStore, Context ctx, GenericSerializer serializer, Mapper<GameDto, Game> gameToDtoMapper) {
         this.ctx = ctx;
         this.roomStore = roomStore;
         this.serializer = serializer;

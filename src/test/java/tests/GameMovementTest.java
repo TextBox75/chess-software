@@ -46,12 +46,9 @@ class GameMovementTest {
     }
 
     private void assertIllegal(Game current, String from, String to) {
-        Game result = new GameEngine(current).play(Square.of(from), Square.of(to));
-        assertSame(current, result, "El movimiento " + from + " -> " + to + " debería ser ilegal y devolver 'this'");
-        assertEquals(current.position().state().side(), result.position().state().side(),
-                "El turno no debe cambiar tras un movimiento ilegal");
-        assertEquals(current.moves().size(), result.moves().size(),
-                "El historial no debe crecer tras un movimiento ilegal");
+        assertThrows(IllegalStateException.class,
+                () -> new GameEngine(current).play(Square.of(from), Square.of(to)),
+                "El movimiento " + from + " -> " + to + " debería lanzar excepción por ser ilegal");
     }
 
     @Nested
@@ -261,7 +258,7 @@ class GameMovementTest {
                     )),
                     new State(Side.WHITE, Set.of(), Optional.of(Square.of("d6")))
             );
-            Game pinnedGame = new Game(pinnedPosition, GameStatus.ACTIVE, List.of());
+            Game pinnedGame = new Game(pinnedPosition, GameStatus.ACTIVE, List.of(), Optional.empty());
 
             assertIllegal(pinnedGame, "e5", "d6");
         }
@@ -384,6 +381,141 @@ class GameMovementTest {
             assertFalse(g.position().state().castlingRights().contains(CastlingRight.WHITE_KING_SIDE));
             assertFalse(g.position().state().castlingRights().contains(CastlingRight.WHITE_QUEEN_SIDE));
             assertIllegal(g, "e1", "g1");
+        }
+    }
+
+    @Nested
+    @DisplayName("Promoción de peón")
+    class PromotionTests {
+
+        private Game playPromotion(Game current, String from, String to, Piece promotion) {
+            Move move = new Move(Square.of(from), Square.of(to), Optional.of(promotion));
+            return new GameEngine(current).play(move);
+        }
+
+        private void assertIllegalPromotion(Game current, String from, String to, Piece promotion) {
+            Move move = new Move(Square.of(from), Square.of(to), Optional.of(promotion));
+            assertThrows(IllegalStateException.class,
+                    () -> new GameEngine(current).play(move),
+                    "La promoción " + from + " -> " + to + " a " + promotion + " debería lanzar excepción");
+        }
+
+        @Test
+        @DisplayName("Peón blanco promociona a Dama al llegar a la fila 8")
+        void whitePawnPromotesToQueen() {
+            Position position = new Position(
+                    new Board(Map.of(
+                            Square.of("e1"), Piece.WhiteKing,
+                            Square.of("e7"), Piece.WhitePawn,
+                            Square.of("h8"), Piece.BlackKing
+                    )),
+                    new State(Side.WHITE, Set.of(), Optional.empty())
+            );
+            Game promotionGame = new Game(position, GameStatus.ACTIVE, List.of(), Optional.empty());
+
+            Game after = playPromotion(promotionGame, "e7", "e8", Piece.WhiteQueen);
+
+            assertTrue(after.position().board().pieceAt(Square.of("e7")).isEmpty());
+            assertEquals(Optional.of(Piece.WhiteQueen), after.position().board().pieceAt(Square.of("e8")));
+            assertEquals(Side.BLACK, after.position().state().side());
+        }
+
+        @Test
+        @DisplayName("Peón negro promociona a Caballo (subpromoción) al llegar a la fila 1")
+        void blackPawnPromotesToKnight() {
+            Position position = new Position(
+                    new Board(Map.of(
+                            Square.of("e1"), Piece.WhiteKing,
+                            Square.of("a2"), Piece.BlackPawn,
+                            Square.of("h8"), Piece.BlackKing
+                    )),
+                    new State(Side.BLACK, Set.of(), Optional.empty())
+            );
+            Game promotionGame = new Game(position, GameStatus.ACTIVE, List.of(), Optional.empty());
+
+            Game after = playPromotion(promotionGame, "a2", "a1", Piece.BlackKnight);
+
+            assertTrue(after.position().board().pieceAt(Square.of("a2")).isEmpty());
+            assertEquals(Optional.of(Piece.BlackKnight), after.position().board().pieceAt(Square.of("a1")));
+            assertEquals(Side.WHITE, after.position().state().side());
+        }
+
+        @Test
+        @DisplayName("Peón blanco promociona capturando en diagonal")
+        void pawnPromotesWhileCapturing() {
+            Position position = new Position(
+                    new Board(Map.of(
+                            Square.of("e1"), Piece.WhiteKing,
+                            Square.of("e7"), Piece.WhitePawn,
+                            Square.of("d8"), Piece.BlackRook,
+                            Square.of("h8"), Piece.BlackKing
+                    )),
+                    new State(Side.WHITE, Set.of(), Optional.empty())
+            );
+            Game promotionGame = new Game(position, GameStatus.ACTIVE, List.of(), Optional.empty());
+
+            Game after = playPromotion(promotionGame, "e7", "d8", Piece.WhiteRook);
+
+            assertTrue(after.position().board().pieceAt(Square.of("e7")).isEmpty());
+            assertEquals(Optional.of(Piece.WhiteRook), after.position().board().pieceAt(Square.of("d8")));
+        }
+
+        @Test
+        @DisplayName("No se permite llegar a la última fila sin especificar pieza de promoción")
+        void cannotReachLastRankWithoutPromotionPiece() {
+            Position position = new Position(
+                    new Board(Map.of(
+                            Square.of("e1"), Piece.WhiteKing,
+                            Square.of("e7"), Piece.WhitePawn,
+                            Square.of("h8"), Piece.BlackKing
+                    )),
+                    new State(Side.WHITE, Set.of(), Optional.empty())
+            );
+            Game promotionGame = new Game(position, GameStatus.ACTIVE, List.of(), Optional.empty());
+
+            Move moveWithoutPromotion = new Move(Square.of("e7"), Square.of("e8"), Optional.empty());
+            assertThrows(IllegalStateException.class,
+                    () -> new GameEngine(promotionGame).play(moveWithoutPromotion),
+                    "Llegar a la última fila con Optional.empty() debería lanzar excepción");
+        }
+
+        @Test
+        @DisplayName("No se permite promocionar a Rey ni a Peón")
+        void cannotPromoteToKingOrPawn() {
+            Position position = new Position(
+                    new Board(Map.of(
+                            Square.of("e1"), Piece.WhiteKing,
+                            Square.of("e7"), Piece.WhitePawn,
+                            Square.of("h8"), Piece.BlackKing
+                    )),
+                    new State(Side.WHITE, Set.of(), Optional.empty())
+            );
+            Game promotionGame = new Game(position, GameStatus.ACTIVE, List.of(), Optional.empty());
+
+            assertIllegalPromotion(promotionGame, "e7", "e8", Piece.WhiteKing);
+            assertIllegalPromotion(promotionGame, "e7", "e8", Piece.WhitePawn);
+        }
+
+        @Test
+        @DisplayName("No se permite promocionar a una pieza del color rival")
+        void cannotPromoteToOpponentColor() {
+            Position position = new Position(
+                    new Board(Map.of(
+                            Square.of("e1"), Piece.WhiteKing,
+                            Square.of("e7"), Piece.WhitePawn,
+                            Square.of("h8"), Piece.BlackKing
+                    )),
+                    new State(Side.WHITE, Set.of(), Optional.empty())
+            );
+            Game promotionGame = new Game(position, GameStatus.ACTIVE, List.of(), Optional.empty());
+
+            assertIllegalPromotion(promotionGame, "e7", "e8", Piece.BlackQueen);
+        }
+
+        @Test
+        @DisplayName("No se permite especificar pieza de promoción en un movimiento normal")
+        void cannotSpecifyPromotionOnNormalMove() {
+            assertIllegalPromotion(game, "e2", "e4", Piece.WhiteQueen);
         }
     }
 }

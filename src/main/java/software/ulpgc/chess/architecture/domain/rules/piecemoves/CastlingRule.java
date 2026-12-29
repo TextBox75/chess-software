@@ -24,7 +24,7 @@ public class CastlingRule implements Rule {
                 && !passesThroughAttackedSquare(move);
     }
 
-    private boolean isCastlingMove(Move move) {
+    public boolean isCastlingMove(Move move) {
         return isMovingKing(move)
                 && move.isHorizontal()
                 && move.fileDifference() == 2;

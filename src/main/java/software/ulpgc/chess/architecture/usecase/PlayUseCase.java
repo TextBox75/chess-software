@@ -5,42 +5,40 @@ import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.board.Side;
 import software.ulpgc.chess.architecture.model.room.Player;
 import software.ulpgc.chess.architecture.model.room.Room;
-import software.ulpgc.chess.architecture.model.room.RoomStatus;
 import software.ulpgc.chess.architecture.ports.Store;
 
 import java.util.Optional;
 
 import static software.ulpgc.chess.architecture.model.room.RoomStatus.WAITING;
 
-public record PlayUseCase(
-        Store<Room, String> roomStore,
-        Store<Player, Integer> playerStore,
-        int id,
-        String code,
-        Square from,
-        Square to)
-        implements UseCase<Room> {
+public record PlayUseCase(Store<Room, String> roomStore, Store<Player, String> playerStore) implements UseCase<Room, PlayUseCase.PlayInput> {
+
+    public record PlayInput(String playerId,
+                            String code,
+                            Square from,
+                            Square to
+    ) {}
 
     @Override
-    public Room execute() {
-        Optional<Player> player = playerStore.fetch(id);
+    public Room execute(PlayInput input) {
+        Optional<Player> player = playerStore.fetch(input.playerId);
 
         if (player.isEmpty()) {
-            throw new IllegalStateException("Player " + id + " not found");
+            throw new IllegalStateException("Player " + input.playerId + " not found");
         }
 
-        Optional<Room> room = roomStore.fetch(code);
+        Optional<Room> room = roomStore.fetch(input.code);
 
         if (room.isEmpty()) {
-            throw new IllegalStateException("Room " + code + " not found");
+            throw new IllegalStateException("Room " + input.code + " not found");
         }
 
         if (room.get().status() == WAITING) {
-            throw new IllegalStateException("Room " + code + " is in WAITING state");
+            throw new IllegalStateException("Room " + input.code + " is in WAITING state");
         }
 
         validateTurn(room.get(), player.get());
-        Room updated = new RoomEngine(room.get()).play(from, to);
+        Room updated = new RoomEngine(room.get()).play(input.from, input.to);
         roomStore.save(updated);
         return updated;
     }

@@ -19,7 +19,8 @@ public final class MoveValidator {
                 new MovingPieceExistsRule(position),
                 new OpponentCaptureRule(position),
                 new PieceMovementRule(position),
-                new KingSafetyRule(position, new PositionUpdater(position))
+                new KingSafetyRule(position, new PositionUpdater(position)),
+                new PromotionRule(position)
         );
     }
 

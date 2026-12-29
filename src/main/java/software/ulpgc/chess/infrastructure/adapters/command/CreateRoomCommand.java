@@ -11,10 +11,10 @@ import software.ulpgc.chess.architecture.usecase.CreateRoomUseCase;
 public class CreateRoomCommand implements Command {
     private final Context ctx;
     private final Store<Room, String> roomStore;
-    private final Store<Player, Integer> playerStore;
+    private final Store<Player, String> playerStore;
     private final GenericDeserializer deserializer;
 
-    public CreateRoomCommand(Store<Room, String> roomStore, Store<Player, Integer> playerStore, Context ctx, GenericDeserializer deserializer) {
+    public CreateRoomCommand(Store<Room, String> roomStore, Store<Player, String> playerStore, Context ctx, GenericDeserializer deserializer) {
         this.ctx = ctx;
         this.roomStore = roomStore;
         this.playerStore = playerStore;
@@ -24,6 +24,7 @@ public class CreateRoomCommand implements Command {
     @Override
     public void execute() {
         CreateRoomRequest request = deserializer.deserialize(ctx.body(), CreateRoomRequest.class);
-        new CreateRoomUseCase(this.roomStore, this.playerStore, request.name(), Integer.parseInt(request.id())).execute();
+        CreateRoomUseCase.CreateRoomInput input = new CreateRoomUseCase.CreateRoomInput(request.name(), request.playerId());
+        new CreateRoomUseCase(this.roomStore, this.playerStore).execute(input);
     }
 }

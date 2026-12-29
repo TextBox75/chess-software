@@ -21,7 +21,7 @@ public class SavePlayerAction implements Action {
     @Override
     public void execute(Connection conn) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(SQL)) {
-            ps.setInt(1, player.id());
+            ps.setString(1, player.id());
             ps.setString(2, player.name());
             ps.executeUpdate();
         }

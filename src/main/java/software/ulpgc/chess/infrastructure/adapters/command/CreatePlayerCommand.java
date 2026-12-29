@@ -9,10 +9,10 @@ import software.ulpgc.chess.architecture.usecase.CreatePlayerUseCase;
 
 public class CreatePlayerCommand implements Command {
     private final Context ctx;
-    private final Store<Player, Integer> playerStore;
+    private final Store<Player, String> playerStore;
     private final GenericDeserializer deserializer;
 
-    public CreatePlayerCommand(Store<Player, Integer> playerStore, Context ctx, GenericDeserializer deserializer) {
+    public CreatePlayerCommand(Store<Player, String> playerStore, Context ctx, GenericDeserializer deserializer) {
         this.ctx = ctx;
         this.playerStore = playerStore;
         this.deserializer = deserializer;
@@ -21,6 +21,7 @@ public class CreatePlayerCommand implements Command {
     @Override
     public void execute() {
         CreatePlayerRequest request = deserializer.deserialize(ctx.body(), CreatePlayerRequest.class);
-        new CreatePlayerUseCase(this.playerStore, request.name()).execute();
+        CreatePlayerUseCase.CreatePlayerInput input = new CreatePlayerUseCase.CreatePlayerInput(request.name());
+        new CreatePlayerUseCase(this.playerStore).execute(input);
     }
 }

@@ -15,8 +15,8 @@ public class SqliteDatabase {
     private final String url;
     private final List<Action> actions;
 
-    public SqliteDatabase(Path dbPath, List<Action> actions) {
-        this.actions = actions;
+    public SqliteDatabase(Path dbPath, List<Action> initialActions) {
+        this.actions = initialActions;
 
         try {
             if (dbPath.getParent() != null) {

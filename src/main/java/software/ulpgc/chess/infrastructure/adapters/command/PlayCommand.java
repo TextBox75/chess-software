@@ -13,10 +13,10 @@ public class PlayCommand implements Command {
 
     private final Context ctx;
     private final Store<Room, String> roomStore;
-    private final Store<Player, Integer> playerStore;
+    private final Store<Player, String> playerStore;
     private final GenericDeserializer deserializer;
 
-    public PlayCommand(Store<Room, String> roomStore, Store<Player, Integer> playerStore, Context ctx, GenericDeserializer deserializer) {
+    public PlayCommand(Store<Room, String> roomStore, Store<Player, String> playerStore, Context ctx, GenericDeserializer deserializer) {
         this.ctx = ctx;
         this.roomStore = roomStore;
         this.playerStore = playerStore;
@@ -27,13 +27,7 @@ public class PlayCommand implements Command {
     public void execute() {
         PlayRequest body = deserializer.deserialize(ctx.body(), PlayRequest.class);
         String code = ctx.pathParam("code");
-        new PlayUseCase(
-                roomStore,
-                playerStore,
-                Integer.parseInt(body.id()),
-                code,
-                Square.of(body.from()),
-                Square.of(body.to()))
-                .execute();
+        PlayUseCase.PlayInput input = new PlayUseCase.PlayInput(body.playerId(), code, Square.of(body.from()), Square.of(body.to()));
+        new PlayUseCase(roomStore, playerStore).execute(input);
     }
 }

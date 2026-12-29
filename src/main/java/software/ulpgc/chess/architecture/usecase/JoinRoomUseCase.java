@@ -7,19 +7,21 @@ import software.ulpgc.chess.architecture.ports.Store;
 
 import java.util.Optional;
 
-public record JoinRoomUseCase(Store<Room, String> roomStore, Store<Player, Integer> playerStore, String code, int id) implements UseCase<Room> {
+public record JoinRoomUseCase(Store<Room, String> roomStore, Store<Player, String> playerStore) implements UseCase<Room, JoinRoomUseCase.JoinRoomInput> {
+
+    public record JoinRoomInput(String code, String playerId) {}
 
     @Override
-    public Room execute() {
-        Optional<Player> joiner = playerStore.fetch(id);
+    public Room execute(JoinRoomInput input) {
+        Optional<Player> joiner = playerStore.fetch(input.playerId());
 
         if (joiner.isEmpty()) {
-            throw new IllegalArgumentException("Player " + id + " not found");
+            throw new IllegalArgumentException("Player " + input.playerId + " not found");
         }
 
-        Room room = roomStore.fetch(code).orElseThrow(() -> new IllegalArgumentException("No existe la sala: " + code));
+        Room room = roomStore.fetch(input.code).orElseThrow(() -> new IllegalArgumentException("No existe la sala: " + input.code));
 
-        if (room.whitePlayer().id() == joiner.get().id()) {
+        if (room.whitePlayer().id().equals(joiner.get().id())) {
             throw new IllegalStateException("El jugador ya está en esta sala");
         }
 

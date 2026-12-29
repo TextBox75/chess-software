@@ -1,8 +1,16 @@
 package software.ulpgc.chess.architecture.model.game;
 
+import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Square;
 
-public record Move(Square from, Square to) {
+import java.util.Optional;
+
+public record Move(Square from, Square to, Optional<Piece> promotion) {
+
+    public Move(Square from, Square to) {
+        this(from, to, Optional.empty());
+    }
+
     public int rankDifference() {
         return Math.abs(to().rankIndex() - from().rankIndex());
     }
@@ -27,10 +35,7 @@ public record Move(Square from, Square to) {
         return rankDifference() == 0 && fileDifference() > 0;
     }
 
-    public boolean isSingleStep() {
-        return fileDifference() <= 1 &&
-                rankDifference() <= 1;
-    }
+    public boolean isSingleStep() { return fileDifference() <= 1 && rankDifference() <= 1; }
 
     public boolean isLShape() {
         return (fileDifference() == 2 && rankDifference() == 1) ||

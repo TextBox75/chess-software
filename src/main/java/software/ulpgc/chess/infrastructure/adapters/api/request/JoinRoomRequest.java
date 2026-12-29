@@ -1,3 +1,3 @@
 package software.ulpgc.chess.infrastructure.adapters.api.request;
 
-public record JoinRoomRequest(String id) { }
+public record JoinRoomRequest(String playerId) { }

@@ -8,5 +8,6 @@ public record GameDto(
         String turn,
         String status,
         String fenPosition,
-        List<Move> moves
+        List<Move> moves,
+        String winner
 ) { }

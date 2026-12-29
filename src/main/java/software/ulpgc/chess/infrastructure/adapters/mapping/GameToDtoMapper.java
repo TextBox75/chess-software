@@ -25,7 +25,8 @@ public class GameToDtoMapper implements Mapper<GameDto, Game> {
                 value.position().state().side().toString(),
                 value.status().toString(),
                 serializer.serialize(value.position()),
-                value.moves()
+                value.moves(),
+                value.winner().isEmpty() ? "" : value.winner().get().toString()
         );
     }
 

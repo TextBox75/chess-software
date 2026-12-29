@@ -35,34 +35,35 @@ class GameEngineTest {
     }
 
     @Test
-    void should_return_same_game_when_moving_from_empty_square() {
-        Game result = engine.play(Square.of("e4"), Square.of("e5"));
-
-        assertEquals(game, result);
-        assertTrue(result.moves().isEmpty());
+    void should_throw_when_moving_from_empty_square() {
+        assertThrows(IllegalStateException.class,
+                () -> engine.play(Square.of("e4"), Square.of("e5")));
     }
 
     @Test
-    void should_return_same_game_when_moving_opponent_piece_on_first_turn() {
-        Game result = engine.play(Square.of("e7"), Square.of("e5"));
-
-        assertEquals(game, result);
+    void should_throw_when_moving_opponent_piece_on_first_turn() {
+        assertThrows(IllegalStateException.class,
+                () -> engine.play(Square.of("e7"), Square.of("e5")));
     }
 
     @Test
-    void should_return_same_game_on_illegal_pawn_move() {
+    void should_throw_on_illegal_pawn_move() {
         // Peón intentando avanzar 3 casillas
-        assertEquals(game, engine.play(Square.of("e2"), Square.of("e5")));
+        assertThrows(IllegalStateException.class,
+                () -> engine.play(Square.of("e2"), Square.of("e5")));
         // Peón intentando mover en diagonal sin capturar
-        assertEquals(game, engine.play(Square.of("e2"), Square.of("d3")));
+        assertThrows(IllegalStateException.class,
+                () -> engine.play(Square.of("e2"), Square.of("d3")));
     }
 
     @Test
-    void should_return_same_game_when_moving_through_blocking_piece() {
+    void should_throw_when_moving_through_blocking_piece() {
         // Torre blanca bloqueada por su propio peón
-        assertEquals(game, engine.play(Square.of("a1"), Square.of("a3")));
+        assertThrows(IllegalStateException.class,
+                () -> engine.play(Square.of("a1"), Square.of("a3")));
         // Alfil blanco bloqueado por peones
-        assertEquals(game, engine.play(Square.of("c1"), Square.of("f4")));
+        assertThrows(IllegalStateException.class,
+                () -> engine.play(Square.of("c1"), Square.of("f4")));
     }
 
     @Test
@@ -72,8 +73,9 @@ class GameEngineTest {
     }
 
     @Test
-    void should_return_same_game_when_capturing_own_piece() {
-        assertEquals(game, engine.play(Square.of("d1"), Square.of("d2")));
+    void should_throw_when_capturing_own_piece() {
+        assertThrows(IllegalStateException.class,
+                () -> engine.play(Square.of("d1"), Square.of("d2")));
     }
 
     @Test
@@ -89,7 +91,7 @@ class GameEngineTest {
     }
 
     @Test
-    void should_detect_scholars_mate_and_ignore_further_moves() {
+    void should_detect_scholars_mate_and_throw_on_further_moves() {
         Game current = Game.initial();
         current = play(current, "e2", "e4");
         current = play(current, "e7", "e5");
@@ -102,10 +104,10 @@ class GameEngineTest {
         assertEquals(GameStatus.CHECKMATE, current.status());
         assertEquals(7, current.moves().size());
 
-        // 8.º movimiento tras jaque mate debe devolver el mismo Game sin cambios
-        Game afterInvalidMove = play(current, "e8", "e7");
-        assertEquals(current, afterInvalidMove);
-        assertEquals(7, afterInvalidMove.moves().size());
+        // 8.º movimiento tras jaque mate debe lanzar excepción
+        final Game finishedGame = current;
+        assertThrows(IllegalStateException.class,
+                () -> play(finishedGame, "e8", "e7"));
     }
 
     private Game play(Game current, String from, String to) {

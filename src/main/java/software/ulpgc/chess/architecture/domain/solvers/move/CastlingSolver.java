@@ -12,10 +12,6 @@ import java.util.Optional;
 public class CastlingSolver implements MoveSolver {
     @Override
     public Optional<Board> solve(Position position, Move move) {
-        if (!new CastlingRule(position, new AttackDetector(position)).isLegal(move)) {
-            return Optional.empty();
-        }
-
         Move rookMove = rookMoveFor(move);
         Board nextBoard = position.board()
                 .next(move.from(), move.to())

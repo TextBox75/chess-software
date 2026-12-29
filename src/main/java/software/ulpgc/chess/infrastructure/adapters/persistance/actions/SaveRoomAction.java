@@ -1,11 +1,10 @@
 package software.ulpgc.chess.infrastructure.adapters.persistance.actions;
 
+import software.ulpgc.chess.architecture.model.game.Game;
 import software.ulpgc.chess.architecture.model.room.Room;
 import software.ulpgc.chess.architecture.ports.GenericSerializer;
-import software.ulpgc.chess.infrastructure.adapters.mapping.GameDto;
-import software.ulpgc.chess.infrastructure.adapters.mapping.GameToDtoMapper;
-import software.ulpgc.chess.infrastructure.adapters.mapping.RoomDto;
-import software.ulpgc.chess.infrastructure.adapters.mapping.RoomToDtoMapper;
+import software.ulpgc.chess.architecture.ports.Mapper;
+import software.ulpgc.chess.infrastructure.adapters.mapping.*;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -25,27 +24,24 @@ public class SaveRoomAction implements Action {
 
     private final Room room;
     private final GenericSerializer serializer;
-    private final RoomToDtoMapper roomToDtoMapper;
-    private final GameToDtoMapper gameToDtoMapper;
+    private final Mapper<GameDto, Game> gameToDtoMapper;
 
-    public SaveRoomAction(Room room, GenericSerializer serializer, RoomToDtoMapper roomToDtoMapper, GameToDtoMapper gameToDtoMapper) {
+    public SaveRoomAction(Room room, GenericSerializer serializer, Mapper<GameDto, Game> gameToDtoMapper) {
         this.room = room;
         this.serializer = serializer;
-        this.roomToDtoMapper = roomToDtoMapper;
         this.gameToDtoMapper = gameToDtoMapper;
     }
 
     @Override
     public void execute(Connection conn) throws SQLException {
-        RoomDto roomDto = roomToDtoMapper.map(this.room);
         GameDto gameDto = gameToDtoMapper.map(room.game());
 
         try (PreparedStatement ps = conn.prepareStatement(SQL)) {
-            ps.setString(1, roomDto.code());
-            ps.setString(2, roomDto.name());
-            ps.setString(3, roomDto.status());
-            ps.setInt(4, roomDto.whitePlayer());
-            ps.setInt(5, roomDto.blackPlayer());
+            ps.setString(1, room.code());
+            ps.setString(2, room.name());
+            ps.setString(3, room.status().toString());
+            ps.setString(4, room.whitePlayer().id());
+            ps.setString(5, room.blackPlayer().isEmpty() ? "" : room.blackPlayer().get().id());
             ps.setString(6, serializer.serialize(gameDto));
             ps.executeUpdate();
         }

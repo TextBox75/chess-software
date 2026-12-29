@@ -12,14 +12,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Predicate;
 
 public class SqlToRoomMapper implements Mapper<Room, ResultSet> {
     private final GenericDeserializer deserializer;
-    private final Store<Player, Integer> playerStore;
+    private final Store<Player, String> playerStore;
     private final Mapper<Game, GameDto> gameMapper;
 
-    public SqlToRoomMapper(GenericDeserializer deserializer, Store<Player, Integer> playerStore, Mapper<Game, GameDto> gameMapper) {
+    public SqlToRoomMapper(GenericDeserializer deserializer, Store<Player, String> playerStore, Mapper<Game, GameDto> gameMapper) {
         this.deserializer = deserializer;
         this.playerStore = playerStore;
         this.gameMapper = gameMapper;
@@ -47,7 +46,7 @@ public class SqlToRoomMapper implements Mapper<Room, ResultSet> {
     }
 
     private Optional<Player> findPlayer(ResultSet row, String column) throws SQLException {
-        int id = row.getInt(column);
+        String id = row.getString(column);
         return row.wasNull() ? Optional.empty() : playerStore.fetch(id);
     }
 
