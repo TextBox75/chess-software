@@ -63,9 +63,6 @@ mvn -f frontend/pom.xml exec:java
 La base de datos no se sube al repositorio.
 
 ## Capturas
-
-<!-- TODO: añadir las tres imágenes en docs/ -->
-
 **Tablero durante una partida**
 
 ![Tablero durante una partida](docs/captura-tablero.png)
@@ -189,7 +186,13 @@ Todo está en `frontend/`, bajo el paquete `software.ulpgc.chess.frontend`.
 Las vistas solo llaman a casos de uso: ninguna construye peticiones. El adaptador HTTP es sustituible, y las pruebas lo
 demuestran al usar `InMemoryChessService`, que implementa el mismo puerto sin red.
 
-Hay más detalle en el [README del frontend](frontend/README.md).
+Otras decisiones:
+
+- Las vistas y los componentes no heredan de clases de Swing: las contienen y las exponen con `component()`. Para dibujar
+  y escuchar eventos implementan interfaces como `Icon` o `MouseInputListener`.
+- Las llamadas al backend se hacen fuera del hilo de Swing (`Background`), para que la ventana no se congele.
+- `ChessService` avisa de los fallos con excepciones del JDK: `IllegalStateException` si la operación se rechaza y
+  `UncheckedIOException` si no hay conexión.
 
 ## Modelo de datos
 
@@ -237,29 +240,28 @@ guardaban. Es una clase inmutable del modelo, sin nada de Swing, así que se pru
 
 ### Pruebas automatizadas
 
-```
-mvn test
-```
+Se ejecutan con `mvn test`: 80 en el backend y 13 en el frontend.
 
-| Módulo | Qué cubren |
+| Qué se comprueba | Dónde |
 |---|---|
-| Backend | Movimientos y reglas, casos límite, salas, persistencia en SQLite y conversión a FEN y JSON |
-| Frontend | Modelo y reproductor, casos de uso con un doble del servicio y adaptador HTTP contra un servidor de prueba |
-
-<!-- TODO: añadir el resultado de ejecutar mvn test -->
+| Crear una sala, unir a dos usuarios y rechazar a un tercero | `RoomTest` |
+| La partida se conserva al reiniciar con la misma base de datos SQLite | `RoomTest` |
+| Un movimiento ilegal se rechaza y no altera lo guardado | `RoomTest` |
+| Salas y jugadores inexistentes, y jugar fuera de turno | `RoomTest` |
+| Movimiento de las piezas, enroque, captura al paso, coronación y jaque | `GameMovementTest`, `GameRulesEdgeCasesTest` |
+| El frontend envía y lee el JSON del contrato, y distingue un rechazo de una desconexión | `HttpChessServiceTest` |
+| Los casos de uso del frontend funcionan con un doble en lugar del adaptador HTTP | `FrontendUseCasesTest` |
+| El reproductor avanza, retrocede y reconstruye las posiciones | `FrontendModelTest` |
 
 ### Comprobaciones manuales
 
-<!-- TODO: hacer cada comprobación y anotar el resultado obtenido -->
+Cubren lo que las pruebas no alcanzan: las dos aplicaciones reales comunicándose.
 
-| Comprobación | Resultado |
-|---|---|
-| Compilar y ejecutar desde una copia limpia del repositorio | |
-| Crear una sala, unir a dos usuarios y registrar varios movimientos | |
-| Consultar el histórico de una partida registrada | |
-| Intentar un movimiento inválido | |
-| Consultar una sala que no existe | |
-| Reiniciar el backend y comprobar que la partida se conserva | |
+| Comprobación | Resultado                                                                                                                                                                                                                                                            |
+|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Clonar el repositorio en una carpeta nueva y ejecutar backend y frontend siguiendo este README | Las dos aplicaciones se ejecutan correctamente.                                                                                                                                                                                                                      |
+| Jugar varios movimientos entre dos ventanas, intentar uno ilegal y reiniciar el backend a mitad | Los movimientos se registran y los turnos se alternan. Ante un movimiento ilegal sale un mensaje: "El movimiento no es válido". Si se reinicia el backend sale un mensaje temporalmente: "No hay conexión con el servidor (http://localhost:7070). Reintentando...". |
+| Abrir en el reproductor la partida terminada | Todos los movimientos válidos de la partida quedan registrados, se puede observar manualmente cada uno y reproducir la secuencia de forma automática.                                                                                                                |
 
 ## Límites conocidos
 
@@ -273,5 +275,3 @@ mvn test
 - **Concurrencia:** no se bloquea la sala mientras se procesa un movimiento, así que dos peticiones simultáneas sobre la
   misma sala podrían pisarse.
 - **Reglas:** faltan las formas de tablas indicadas en [Reglas de ajedrez](#reglas-de-ajedrez).
-
-Los diagramas de clases completos están en `chess.mdj`, que se abre con StarUML.
